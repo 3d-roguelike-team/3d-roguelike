@@ -1,0 +1,16 @@
+{
+  "name": "Roguelike.Level",
+  "rootNamespace": "Roguelike.Level",
+  "references": [
+    "Roguelike.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

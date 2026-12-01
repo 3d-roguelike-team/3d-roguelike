@@ -1,0 +1,16 @@
+{
+  "name": "Roguelike.Run",
+  "rootNamespace": "Roguelike.Run",
+  "references": [
+    "Roguelike.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
