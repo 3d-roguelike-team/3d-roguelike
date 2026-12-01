@@ -32,7 +32,7 @@ Start Run ─► Enter Stage ─► Clear Room ─► Pick Doorway ─► Clear 
 
 1. **Enter stage.** The run timer is running.
 2. **Clear room.** The room spawns a set group of enemies based on the current difficulty. Kill them all to clear it. Loot drops.
-3. **Choose a doorway.** A room has 1 or more exits. Some paths are dead ends.
+3. **Choose a doorway.** A room has 1 or more exits, and every exit leads forward. The room you came from locks behind you.
 4. After **N rooms** (TBD) you reach the **Shop Room**. The timer and difficulty **freeze**. Spend currency on attachments.
 5. Leave the shop to start the **next stage**. The timer resumes.
 6. **Die.** The run resets completely: stats, attachments and currency. Unlocks you earned stay (see 6.4). Start a new run.
@@ -160,8 +160,10 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 - **Indoor procedural rooms** with a **castle / dungeon** theme.
 - Rooms are **hand-built prefabs** that a generator stitches together at runtime. They are not fully procedural geometry.
 - Each room prefab declares its **doorway sockets** (position plus facing).
-- A cleared room can have **1 or more doorways**. Some branches are **dead ends**.
-- Room types: `Combat`, `Shop`, `DeadEnd`, (later) `Boss`, `Treasure`?
+- A cleared room can have **1 or more doorways**, and every doorway leads forward. There are **no dead ends**.
+- The room you came from **locks behind you**. There is no backtracking.
+- Rooms are generated as you go (ADR 0003).
+- Room types: `Combat`, `Shop`, (later) `Boss`, `Treasure`?
 
 ---
 
@@ -190,9 +192,10 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 5. ~~Can you slide without sprinting?~~ Resolved below.
 6. Do we have reloading and ammo, or infinite ammo?
 7. Do duplicate attachments stack? How many slots?
-8. Can you backtrack out of a dead end, or is it a trap?
+8. ~~Can you backtrack out of a dead end, or is it a trap?~~ Resolved below.
 
 **Resolved**
+- ~~Backtracking and dead ends~~ → No backtracking: the room you came from locks behind you, and every exit leads forward, so there are no dead ends (ADR 0003).
 - ~~Permanent unlocks vs. full wipe~~ → The run's power wipes fully, and unlocks only expand the item pool (6.4, ADR 0002).
 - ~~Slide input~~ → Left Ctrl.
 - ~~Can you slide without sprinting?~~ → Yes. There is no sprint; slide works from any movement (#7).
