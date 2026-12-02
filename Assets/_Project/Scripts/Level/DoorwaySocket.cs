@@ -11,9 +11,9 @@ namespace Roguelike.Level
     public sealed class DoorwaySocket : MonoBehaviour
     {
         [Tooltip("Width of the opening in meters. Doorways only join doorways of the same size.")]
-        [SerializeField, Min(0.1f)] private float _width = 3f;
+        [SerializeField, Min(0.1f)] private float _width = 5.25f;
         [Tooltip("Height of the opening in meters.")]
-        [SerializeField, Min(0.1f)] private float _height = 4f;
+        [SerializeField, Min(0.1f)] private float _height = 7f;
 
         [Tooltip("The generator never uses this doorway as the way into its room, only as a way out. For one-way rooms, like the bottom of a downhill ramp.")]
         [SerializeField] private bool _exitOnly;
