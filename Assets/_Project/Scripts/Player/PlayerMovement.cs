@@ -127,26 +127,6 @@ namespace Roguelike.Player
             }
         }
 
-        /// <summary>Replaces velocity entirely and cancels dash/slam (launchers, explosions).</summary>
-        public void Launch(Vector3 velocity)
-        {
-            CancelDash();
-            _slamming = false;
-            _velocity = velocity;
-            LaunchAirborne();
-        }
-
-        /// <summary>
-        /// Gives back double jump, air dash and wall jump. Intended for rewards such as
-        /// hitting an enemy in mid-air.
-        /// </summary>
-        public void RestoreAirAbilities()
-        {
-            _doubleJumpAvailable = true;
-            _airDashAvailable = true;
-            _wallJumpAvailable = true;
-        }
-
         public void Teleport(Vector3 position)
         {
             _controller.enabled = false;
@@ -197,8 +177,9 @@ namespace Roguelike.Player
 
         private void OnDisable()
         {
-            _dashing = false;
-            _sliding = false;
+            // End moves properly so DashEnded/SlideEnded still fire (sounds and effects don't get stuck).
+            CancelDash();
+            EndSlide();
             _slamming = false;
         }
 
