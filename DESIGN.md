@@ -23,19 +23,21 @@ A **first-person, techno-medieval roguelike shooter**. You fight through procedu
 ## 2. Core Loop
 
 ```
-Start Run ─► Enter Stage ─► Clear Room ─► Pick Doorway ─► Clear Room ─► ... ─► Shop Room ─► Next Stage
-                 ▲               │                                               (timer frozen)    │
-                 │               └── loot drops                                                    │
-                 │                                                                                 │
-                 └───────────────────────────────── Die ─► Run wiped ─► Restart ◄──────────────────┘
+Start Run ─► Combat ×4 ─► Boss Room ─► Shop Room ─► next stage (Combat ×4 ─► Boss ─► Shop ─► ...)
+                │             │        (timer paused)
+                └─ each kill adds currency
+Die at any point ─► Run wiped ─► Restart
 ```
 
-1. **Enter stage.** The run timer is running.
-2. **Clear room.** The room spawns a set group of enemies based on the current difficulty. Kill them all to clear it. Loot drops.
+A **stage** is 4 combat rooms, then a boss room, then a shop room (ADR 0004). Stages repeat **endlessly**, getting harder, until you die.
+
+1. **Enter a room.** Its enemies were already spawned, standing still. They wake up when you walk in. The run timer is running.
+2. **Clear the room.** Kill every enemy. Each kill adds currency straight to your total (no pickups). The exits open.
 3. **Choose a doorway.** A room has 1 or more exits, and every exit leads forward. The room you came from locks behind you.
-4. After **N rooms** (TBD) you reach the **Shop Room**. The timer and difficulty **freeze**. Spend currency on attachments.
-5. Leave the shop to start the **next stage**. The timer resumes.
-6. **Die.** The run resets completely: stats, attachments and currency. Unlocks you earned stay (see 6.4). Start a new run.
+4. **Room 5 is the boss room.** A big arena with the boss near its center. Killing the boss pays a lot of currency.
+5. **Room 6 is the shop.** The timer pauses. Three pillars each offer one item: buy one and all three sink. The exit opens a few seconds after you enter, so buying is optional.
+6. **Next stage.** Walking into the next room resumes the timer and starts the next stage.
+7. **Die.** The run resets completely: stats, attachments and currency. Unlocks you earned stay (see 6.4). Start a new run.
 
 ---
 
@@ -111,9 +113,10 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 | Uncommon | TBD | TBD | Moderate or 2 stats |
 | Rare | TBD | TBD | Strong or changes behavior |
 
-### 4.3 Loot
-- Rooms drop loot when cleared (currency and/or attachments, TBD).
-- Currency is spent in the Shop Room.
+### 4.3 Currency and loot
+- **Every kill adds currency** straight to the player's total. Nothing drops on the floor, so there's nothing to walk over. The boss pays much more than normal enemies. Amounts are set per enemy tier (TBD by Run and Enemies).
+- Currency is spent in the Shop Room (6.5).
+- Item drops from rooms: TBD.
 
 ---
 
@@ -123,30 +126,32 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 |---|---|---|
 | **Fodder: Robot Peasant** (with cap) | Basic, plentiful | TBD: melee rush? |
 | **Elite / Lead** | Stronger, leads groups | TBD: buffs nearby fodder? ranged? |
-| **Boss** *(maybe)* | End-of-stage encounter | TBD. Not in MVP scope. |
+| **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's center. |
 
-- Enemies use `NavMeshAgent` (AI Navigation package) for pathing.
-- Enemy stats are multiplied by the current **difficulty** value (see 6.2).
+- Enemies use `NavMeshAgent` (AI Navigation package) for pathing. Every room prefab has its NavMesh baked in.
+- Enemy health, speed and damage are multiplied by the current **difficulty** value (see 6.2).
+- Enemies **spawn asleep**: they are placed when their room is generated and stand still until the player enters that room (6.3).
+- Hits and kills show **blood** effects.
 
 ---
 
 ## 6. Progression & Difficulty
 
 ### 6.1 Run structure
-- **Stage** = a sequence of rooms followed by a **Shop Room**.
-- Rooms per stage: **TBD**.
-- Number of stages / win condition: **TBD** (endless?).
+- **Stage** = 4 combat rooms, then a **Boss Room**, then a **Shop Room** (ADR 0004).
+- Stages repeat **endlessly**. There is no final stage: the run ends when you die.
 
 ### 6.2 Timer & difficulty
 - One **run timer** counts up from the start of the run.
 - **Difficulty = f(run time, stages completed).** Both push it up. The exact formula and curve are TBD and live in a `DifficultyCurve` asset.
-- The timer and difficulty **freeze in the Shop Room**.
+- The timer and difficulty **freeze in the Shop Room**: from entering the shop until entering the next room.
 
 ### 6.3 Enemy spawning
-- When the player **enters a room**, the room reads the current difficulty and spawns a **set group** of enemies at its spawn points.
-- Difficulty decides: **how many** enemies, **which types** (the elite chance rises), and their **health and damage multipliers**.
-- A room is **cleared** when all its enemies are dead. Then its doorways open.
-- Because difficulty is read when you enter the room, playing slowly makes every *later* room harder. That's how the timer pressures you.
+- Every room prefab has **spawn point markers**. The boss room has a boss spawn near its center.
+- When a room is **generated** (one room ahead of the player), it picks which spawn points to use and its enemies are spawned there, **asleep**. They wake when the player **enters** the room.
+- Difficulty, read at spawn time, decides **how many** enemies, **which types** (the elite chance rises), and their **health, speed and damage multipliers**.
+- A room is **cleared** when all its enemies are dead. Then its exits open.
+- Because difficulty keeps rising with time, playing slowly makes every *later* room harder. That's how the timer pressures you.
 - (Possible later addition: reinforcements if you stay in a room too long. Not in MVP.)
 
 ### 6.4 Death & meta-progression
@@ -164,6 +169,12 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 - Unlocks are saved to disk and survive quitting the game.
 - After death: show a run summary and any new unlocks, then restart (or go to the main menu, TBD).
 
+### 6.5 Shop Room
+- Comes after every boss room. The timer is paused from entering the shop until entering the next room.
+- **Three pillars**, each showing one item with its price. Walking up to a pillar shows a prompt; press **E** to buy.
+- Buying one item **sinks all three pillars** into the floor: one purchase per shop.
+- The exit **opens a few seconds after you enter**, whether or not you buy, so you're never stuck if you can't afford anything. The door shuts behind you as usual.
+
 ---
 
 ## 7. Levels
@@ -173,8 +184,11 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 - Each room prefab declares its **doorway sockets** (position plus facing).
 - A cleared room can have **1 or more doorways**, and every doorway leads forward. There are **no dead ends**.
 - The room you came from **locks behind you**. There is no backtracking.
-- Rooms are generated as you go (ADR 0003).
-- Room types: `Combat`, `Shop`, (later) `Boss`, `Treasure`?
+- Rooms are generated as you go (ADR 0003), in a fixed pattern per stage: 4 combat rooms, a boss room, a shop room (ADR 0004).
+- Room types: `Combat`, `Boss`, `Shop`. (Later, maybe `Treasure`.)
+- Combat rooms are large (roughly 50 to 170 m across) with platforms, ramps, pillars and cover for movement. Some are one-way ramp halls that go downhill, so the castle descends as you go.
+- The **Boss Room** is a big, mostly empty arena with a cylinder in the center.
+- Every room prefab contains its doorway sockets, enemy spawn points and a baked NavMesh.
 
 ---
 
@@ -197,7 +211,7 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 
 **Open**
 1. What is the utility ability?
-2. How many rooms per stage? Is the game endless, or does it have a final stage or boss?
+2. ~~How many rooms per stage? Is the game endless?~~ Resolved below.
 3. What unlocks an item permanently? (See 6.4.)
 4. What is the difficulty formula: how much do time and stages each count?
 5. ~~Can you slide without sprinting?~~ Resolved below.
@@ -206,6 +220,7 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 8. ~~Can you backtrack out of a dead end, or is it a trap?~~ Resolved below.
 
 **Resolved**
+- ~~Rooms per stage, endless or not~~ → 4 combat rooms, a boss room and a shop room per stage. Stages repeat endlessly until you die (ADR 0004).
 - ~~Backtracking and dead ends~~ → No backtracking: the room you came from locks behind you, and every exit leads forward, so there are no dead ends (ADR 0003).
 - ~~Permanent unlocks vs. full wipe~~ → The run's power wipes fully, and unlocks only expand the item pool (6.4, ADR 0002).
 - ~~Slide input~~ → Left Ctrl.
