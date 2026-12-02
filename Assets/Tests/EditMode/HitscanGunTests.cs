@@ -152,8 +152,8 @@ namespace Roguelike.Tests.EditMode
             sharedStats.SetBase(StatType.ReloadTime, 2f);
             sharedStats.SetBase(StatType.CritChance, 0f);
 
-            sharedStats.AddModifier(new StatModifier(StatType.MagazineSize, ModifierKind.Flat, 5f));
-            sharedStats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.50f));
+            sharedStats.AddModifier(new StatModifier(StatType.MagazineSize, ModifierKind.Flat, 5f), this);
+            sharedStats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.50f), this);
 
             HitscanGun gun = CreateGun(sharedStats);
 
