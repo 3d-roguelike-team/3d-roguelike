@@ -36,6 +36,9 @@ namespace Roguelike.Enemies
         // Reused by OverlapSphereNonAlloc to avoid allocating an array every search.
         private readonly Collider[] _overlapBuffer = new Collider[8];
 
+        // Stable source used to replace this enemy's difficulty modifiers without affecting other modifiers.
+        private readonly object _difficultyModifierSource = new object();
+
         public Transform CurrentTarget => _target;
 
         private void Awake()
@@ -128,17 +131,27 @@ namespace Roguelike.Enemies
         /// </summary>
         public void ApplyDifficulty(IDifficultyProvider difficulty)
         {
+            // Reapplying difficulty should replace the previous scaling instead of stacking it.
+            _health.Stats.RemoveAllFrom(_difficultyModifierSource);
+
             if (difficulty == null)
             {
+                SyncMoveSpeed();
                 return;
             }
 
             float bonus = difficulty.Current - 1f;
             if (!Mathf.Approximately(bonus, 0f))
             {
-                _health.Stats.AddModifier(new StatModifier(StatType.MaxHealth, ModifierKind.PercentMult, bonus));
-                _health.Stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, bonus));
-                _health.Stats.AddModifier(new StatModifier(StatType.MoveSpeed, ModifierKind.PercentMult, bonus * 0.3f));
+                _health.Stats.AddModifier(
+                    new StatModifier(StatType.MaxHealth, ModifierKind.PercentMult, bonus),
+                    _difficultyModifierSource);
+                _health.Stats.AddModifier(
+                    new StatModifier(StatType.Damage, ModifierKind.PercentMult, bonus),
+                    _difficultyModifierSource);
+                _health.Stats.AddModifier(
+                    new StatModifier(StatType.MoveSpeed, ModifierKind.PercentMult, bonus),
+                    _difficultyModifierSource);
             }
 
             if (_health.Definition != null)
