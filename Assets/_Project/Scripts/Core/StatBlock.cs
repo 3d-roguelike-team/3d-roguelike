@@ -44,7 +44,7 @@ namespace Roguelike.Core
         /// Applies a modifier tagged with an optional <paramref name="source"/> object
         /// (such as an attachment or buff instance) so all modifiers from that source can be removed together later.
         /// </summary>
-        public void AddModifier(StatModifier modifier, object source = null)
+        public void AddModifier(StatModifier modifier, object)
         {
             _modifiers.Add(new SourcedModifier(modifier, source));
             Changed?.Invoke(modifier.Stat);
