@@ -121,6 +121,28 @@ namespace Roguelike.Tests.EditMode
         }
 
         [Test]
+        public void TryFire_WithGuaranteedCriticalHit_AppliesCritMultiplier()
+        {
+            SetPrivateField(_definition, "_critChance", 1f);
+
+            HitscanGun gun = CreateGun();
+            var target = new GameObject("DummyTarget");
+            _createdObjects.Add(target);
+            target.transform.position = new Vector3(0f, 0f, 10f);
+            var damageable = target.AddComponent<FakeDamageable>();
+            target.AddComponent<BoxCollider>();
+
+            Physics.SyncTransforms();
+
+            gun.TryFire();
+
+            // 25 base damage * 2 critical-hit multiplier = 50.
+            Assert.AreEqual(1, damageable.HitCount);
+            Assert.AreEqual(50f, damageable.LastDamage, 0.001f);
+            Assert.AreSame(gun, damageable.LastSource);
+        }
+
+        [Test]
         public void SharedStatBlock_ScalesWeaponDamageAndMagazineSize()
         {
             var sharedStats = new StatBlock();
@@ -130,8 +152,8 @@ namespace Roguelike.Tests.EditMode
             sharedStats.SetBase(StatType.ReloadTime, 2f);
             sharedStats.SetBase(StatType.CritChance, 0f);
 
-            sharedStats.AddModifier(new StatModifier(StatType.MagazineSize, ModifierKind.Flat, 5f));
-            sharedStats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.50f));
+            sharedStats.AddModifier(new StatModifier(StatType.MagazineSize, ModifierKind.Flat, 5f), this);
+            sharedStats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.50f), this);
 
             HitscanGun gun = CreateGun(sharedStats);
 

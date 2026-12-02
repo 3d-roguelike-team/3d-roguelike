@@ -22,15 +22,15 @@ namespace Roguelike.Tests.EditMode
             stats.SetBase(StatType.Damage, 10f);
 
             // Flat: 10 + 5 = 15
-            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.Flat, 5f));
+            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.Flat, 5f), this);
 
             // PercentAdd sums together: +20% + +30% = +50% -> 15 * 1.5 = 22.5
-            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentAdd, 0.20f));
-            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentAdd, 0.30f));
+            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentAdd, 0.20f), this);
+            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentAdd, 0.30f), this);
 
             // PercentMult multiplies independently: 22.5 * 1.1 * 1.2 = 29.7
-            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.10f));
-            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.20f));
+            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.10f), this);
+            stats.AddModifier(new StatModifier(StatType.Damage, ModifierKind.PercentMult, 0.20f), this);
 
             Assert.AreEqual(29.7f, stats.Get(StatType.Damage), 0.001f);
         }

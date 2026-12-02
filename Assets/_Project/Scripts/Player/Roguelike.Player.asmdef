@@ -2,7 +2,8 @@
   "name": "Roguelike.Player",
   "rootNamespace": "Roguelike.Player",
   "references": [
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "GUID:4eaf9772c63b6764880080b71441c19c"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
