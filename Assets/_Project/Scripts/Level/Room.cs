@@ -17,7 +17,7 @@ namespace Roguelike.Level
         [SerializeField] private DoorwaySocket[] _doorways = Array.Empty<DoorwaySocket>();
 
         [Tooltip("The space this room takes up, relative to the room's root. Used to stop rooms overlapping and as the enter trigger. Should cover the walls, not the doorway sockets sticking out.")]
-        [SerializeField] private Bounds _localBounds = new Bounds(new Vector3(0f, 2.5f, 0f), new Vector3(22f, 5f, 22f));
+        [SerializeField] private Bounds _localBounds = new Bounds(new Vector3(0f, 6f, 0f), new Vector3(20f, 12f, 20f));
 
         [Tooltip("How far inside the walls the enter trigger starts, in meters, so the door behind only closes once the player is clear of the doorway.")]
         [SerializeField, Min(0f)] private float _triggerInset = 2.5f;

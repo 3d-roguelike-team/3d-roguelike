@@ -25,9 +25,6 @@ namespace Roguelike.Level
         /// <summary>Bottom-center of the opening in world space.</summary>
         public Vector3 Position => transform.position;
 
-        /// <summary>Direction out of the room, in world space.</summary>
-        public Vector3 Facing => transform.forward;
-
         private void OnDrawGizmos()
         {
             Gizmos.matrix = transform.localToWorldMatrix;
