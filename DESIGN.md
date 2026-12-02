@@ -34,7 +34,7 @@ A **stage** is 4 combat rooms, then a boss room, then a shop room (ADR 0004). St
 1. **Enter a room.** Its enemies were already spawned, standing still. They wake up when you walk in. The run timer is running.
 2. **Clear the room.** Kill every enemy. Each kill adds currency straight to your total (no pickups). The exits open.
 3. **Choose a doorway.** A room has 1 or more exits, and every exit leads forward. The room you came from locks behind you.
-4. **Room 5 is the boss room.** A big arena with the boss near its centre. Killing the boss pays a lot of currency.
+4. **Room 5 is the boss room.** A big arena with the boss near its center. Killing the boss pays a lot of currency.
 5. **Room 6 is the shop.** The timer pauses. Three pillars each offer one item: buy one and all three sink. The exit opens a few seconds after you enter, so buying is optional.
 6. **Next stage.** Walking into the next room resumes the timer and starts the next stage.
 7. **Die.** The run resets completely: stats, attachments and currency. Unlocks you earned stay (see 6.4). Start a new run.
@@ -126,7 +126,7 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 |---|---|---|
 | **Fodder: Robot Peasant** (with cap) | Basic, plentiful | TBD: melee rush? |
 | **Elite / Lead** | Stronger, leads groups | TBD: buffs nearby fodder? ranged? |
-| **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's centre. |
+| **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's center. |
 
 - Enemies use `NavMeshAgent` (AI Navigation package) for pathing. Every room prefab has its NavMesh baked in.
 - Enemy health, speed and damage are multiplied by the current **difficulty** value (see 6.2).
@@ -147,7 +147,7 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 - The timer and difficulty **freeze in the Shop Room**: from entering the shop until entering the next room.
 
 ### 6.3 Enemy spawning
-- Every room prefab has **spawn point markers**. The boss room has a boss spawn near its centre.
+- Every room prefab has **spawn point markers**. The boss room has a boss spawn near its center.
 - When a room is **generated** (one room ahead of the player), it picks which spawn points to use and its enemies are spawned there, **asleep**. They wake when the player **enters** the room.
 - Difficulty, read at spawn time, decides **how many** enemies, **which types** (the elite chance rises), and their **health, speed and damage multipliers**.
 - A room is **cleared** when all its enemies are dead. Then its exits open.
@@ -187,7 +187,7 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 - Rooms are generated as you go (ADR 0003), in a fixed pattern per stage: 4 combat rooms, a boss room, a shop room (ADR 0004).
 - Room types: `Combat`, `Boss`, `Shop`. (Later, maybe `Treasure`.)
 - Combat rooms are large (roughly 50 to 170 m across) with platforms, ramps, pillars and cover for movement. Some are one-way ramp halls that go downhill, so the castle descends as you go.
-- The **Boss Room** is a big, mostly empty arena with a cylinder in the centre.
+- The **Boss Room** is a big, mostly empty arena with a cylinder in the center.
 - Every room prefab contains its doorway sockets, enemy spawn points and a baked NavMesh.
 
 ---
