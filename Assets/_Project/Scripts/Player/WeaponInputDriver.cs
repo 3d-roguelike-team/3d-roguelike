@@ -2,7 +2,7 @@ using Roguelike.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Roguelike.Combat
+namespace Roguelike.Player
 {
     /// <summary>
     /// Connects Input System actions to a weapon without coupling the weapon to player input.
