@@ -13,7 +13,7 @@ namespace Roguelike.Level
         [SerializeField] private Transform _itemAnchor;
 
         [Tooltip("How far the pillar sinks, in meters. At least its height, so it ends up hidden in the floor.")]
-        [SerializeField, Min(0f)] private float _sinkDepth = 1.3f;
+        [SerializeField, Min(0f)] private float _sinkDepth = 1.9f;
 
         [Tooltip("Seconds the pillar takes to sink.")]
         [SerializeField, Min(0.01f)] private float _sinkDuration = 0.8f;
