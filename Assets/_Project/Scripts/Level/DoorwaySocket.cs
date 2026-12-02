@@ -15,8 +15,12 @@ namespace Roguelike.Level
         [Tooltip("Height of the opening in meters.")]
         [SerializeField, Min(0.1f)] private float _height = 4f;
 
+        [Tooltip("The generator never uses this doorway as the way into its room, only as a way out. For one-way rooms, like the bottom of a downhill ramp.")]
+        [SerializeField] private bool _exitOnly;
+
         public float Width => _width;
         public float Height => _height;
+        public bool ExitOnly => _exitOnly;
 
         /// <summary>Bottom-centre of the opening in world space.</summary>
         public Vector3 Position => transform.position;
@@ -28,8 +32,8 @@ namespace Roguelike.Level
         {
             Gizmos.matrix = transform.localToWorldMatrix;
 
-            // Opening outline.
-            Gizmos.color = new Color(0.2f, 0.9f, 0.3f);
+            // Opening outline: green, or orange for exit-only doorways.
+            Gizmos.color = _exitOnly ? new Color(1f, 0.55f, 0.1f) : new Color(0.2f, 0.9f, 0.3f);
             Gizmos.DrawWireCube(new Vector3(0f, _height * 0.5f, 0f), new Vector3(_width, _height, 0.05f));
 
             // Arrow pointing out of the room.
