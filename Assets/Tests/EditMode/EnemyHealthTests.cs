@@ -96,7 +96,7 @@ namespace Roguelike.Tests.EditMode
         public void StatBlockModifiers_ScaleEnemyMaxHealth()
         {
             var health = CreateInitializedHealth(destroyOnDeath: false);
-            health.Stats.AddModifier(new StatModifier(StatType.MaxHealth, ModifierKind.PercentMult, 0.50f));
+            health.Stats.AddModifier(new StatModifier(StatType.MaxHealth, ModifierKind.PercentMult, 0.50f), this);
 
             Assert.AreEqual(150f, health.MaxHealth, 0.001f);
         }
