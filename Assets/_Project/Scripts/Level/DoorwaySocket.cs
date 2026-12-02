@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Roguelike.Level
 {
     /// <summary>
-    /// Marks a doorway on a room prefab. Place it at the bottom-centre of the opening, on the outer face of
+    /// Marks a doorway on a room prefab. Place it at the bottom-center of the opening, on the outer face of
     /// the wall, with its blue (forward) axis pointing out of the room. The generator joins two rooms by
     /// putting one room's socket on top of another's, facing the opposite way.
     /// </summary>
@@ -22,7 +22,7 @@ namespace Roguelike.Level
         public float Height => _height;
         public bool ExitOnly => _exitOnly;
 
-        /// <summary>Bottom-centre of the opening in world space.</summary>
+        /// <summary>Bottom-center of the opening in world space.</summary>
         public Vector3 Position => transform.position;
 
         /// <summary>Direction out of the room, in world space.</summary>
