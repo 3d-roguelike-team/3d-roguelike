@@ -4,6 +4,7 @@
   "references": [
     "Roguelike.Core",
     "Roguelike.Player",
+    "Roguelike.Level",
     "Roguelike.Run",
     "Roguelike.Meta",
     "Roguelike.UI"
