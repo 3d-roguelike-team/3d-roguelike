@@ -5,5 +5,8 @@ namespace Roguelike.Level
     {
         Combat,
         Shop,
+
+        // Added after Shop on purpose: Unity saves enums as numbers, so new values go at the end.
+        Boss,
     }
 }
