@@ -68,7 +68,7 @@ namespace Roguelike.Player
         [SerializeField, Min(0f)] private float _slideDashBoostSpeed = 3f;
         [Tooltip("Flat speed lost per second while sliding.")]
         [SerializeField, Min(0f)] private float _slideFriction = 3f;
-        [Tooltip("Extra speed lost per second for each m/s you're going. Fast slides bleed speed faster.")]
+        [Tooltip("Extra speed lost per second for each m/s you're going, on flat ground and uphill. Fast slides bleed speed faster. Not applied downhill, so slopes build momentum.")]
         [SerializeField, Min(0f)] private float _slideDrag = 0.35f;
         [Tooltip("How strongly slopes speed you up (downhill) or slow you down (uphill). 1 = normal gravity.")]
         [SerializeField, Min(0f)] private float _slideGravityScale = 2f;
