@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Roguelike.Level
 {
     /// <summary>
-    /// Root component of every room prefab. Lists the room's doorways and the space it takes up,
+    /// Root component of every room prefab. Lists the room's doorways, where enemies may spawn, and the space it takes up,
     /// so the generator can line rooms up without overlapping them (ADR 0003). A trigger covering
     /// that space reports when something walks in.
     /// </summary>
@@ -16,6 +16,12 @@ namespace Roguelike.Level
         [Tooltip("Every doorway in this room. Filled in automatically from child DoorwaySockets when the prefab is edited.")]
         [SerializeField] private DoorwaySocket[] _doorways = Array.Empty<DoorwaySocket>();
 
+        [Tooltip("Where enemies may be placed. Filled in automatically from child EnemySpawnAreas when the prefab is edited. Rooms without one get no enemies.")]
+        [SerializeField] private EnemySpawnArea[] _spawnAreas = Array.Empty<EnemySpawnArea>();
+
+        [Tooltip("Boss rooms only: where the boss stands. Filled in automatically from a child BossSpawnPoint.")]
+        [SerializeField] private BossSpawnPoint _bossSpawn;
+
         [Tooltip("The space this room takes up, relative to the room's root. Used to stop rooms overlapping and as the enter trigger. Should cover the walls, not the doorway sockets sticking out.")]
         [SerializeField] private Bounds _localBounds = new Bounds(new Vector3(0f, 6f, 0f), new Vector3(20f, 12f, 20f));
 
@@ -23,6 +29,10 @@ namespace Roguelike.Level
         [SerializeField, Min(0f)] private float _triggerInset = 2.5f;
 
         public IReadOnlyList<DoorwaySocket> Doorways => _doorways;
+        public IReadOnlyList<EnemySpawnArea> SpawnAreas => _spawnAreas;
+
+        /// <summary>Where the boss stands, or null in rooms without a boss.</summary>
+        public BossSpawnPoint BossSpawn => _bossSpawn;
         public Bounds LocalBounds => _localBounds;
 
         /// <summary>True once the room's fight is over and its exits may open.</summary>
@@ -66,8 +76,10 @@ namespace Roguelike.Level
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            // Editor-only: keeps the list in sync with the prefab so nobody has to drag sockets in by hand.
+            // Editor-only: keeps the lists in sync with the prefab so nobody has to drag markers in by hand.
             _doorways = GetComponentsInChildren<DoorwaySocket>(true);
+            _spawnAreas = GetComponentsInChildren<EnemySpawnArea>(true);
+            _bossSpawn = GetComponentInChildren<BossSpawnPoint>(true);
         }
 #endif
 

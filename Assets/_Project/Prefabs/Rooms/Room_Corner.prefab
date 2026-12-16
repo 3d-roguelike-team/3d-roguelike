@@ -831,6 +831,51 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2944485107499625535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4870182270903036654}
+  - component: {fileID: 1678462085960175133}
+  m_Layer: 0
+  m_Name: SpawnArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4870182270903036654
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2944485107499625535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7835300649622364182}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1678462085960175133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2944485107499625535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db480ab02ed99204c880496d8a073abe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Level::Roguelike.Level.EnemySpawnArea
+  _size: {x: 132, y: 132}
 --- !u!1 &3246445495188377991
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,6 +1447,7 @@ GameObject:
   - component: {fileID: 7835300649622364182}
   - component: {fileID: 3167892935989879928}
   - component: {fileID: 6391326873039464125}
+  - component: {fileID: 3972647643070010063}
   m_Layer: 2
   m_Name: Room_Corner
   m_TagString: Untagged
@@ -1440,6 +1486,7 @@ Transform:
   - {fileID: 8120471893385779008}
   - {fileID: 1814386625952662976}
   - {fileID: 3010415680441404573}
+  - {fileID: 4870182270903036654}
   - {fileID: 1984856746693827839}
   - {fileID: 8688369511302130}
   m_Father: {fileID: 0}
@@ -1480,10 +1527,45 @@ MonoBehaviour:
   _doorways:
   - {fileID: 5348190997763972968}
   - {fileID: 253760201614655647}
+  _spawnAreas:
+  - {fileID: 1678462085960175133}
+  _bossSpawn: {fileID: 0}
   _localBounds:
     m_Center: {x: 0, y: 6, z: 0}
     m_Extent: {x: 66, y: 6, z: 66}
   _triggerInset: 2.5
+--- !u!114 &3972647643070010063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6156683008834825237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 503b81164216fd34583d43eab5ebaaad, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &6538241940784731548
 GameObject:
   m_ObjectHideFlags: 0

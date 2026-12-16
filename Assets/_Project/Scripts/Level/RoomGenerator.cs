@@ -34,6 +34,8 @@ namespace Roguelike.Level
         private readonly List<RoomDefinition> _candidates = new List<RoomDefinition>();
         private System.Random _random;
         private System.Random _doorRandom;
+        private System.Random _spawnRandom;
+        private readonly Dictionary<Room, List<Vector3>> _spawnSpots = new Dictionary<Room, List<Vector3>>();
         private int _layoutSeed;
         private Room _current;
 
@@ -59,8 +61,9 @@ namespace Roguelike.Level
             _layoutSeed = seed;
             _random = new System.Random(seed);
 
-            // Separate stream, so door picks never change the room layout for a given seed.
+            // Separate streams, so door and spawn picks never change the room layout for a given seed.
             _doorRandom = new System.Random(unchecked(seed * 31 + 7));
+            _spawnRandom = new System.Random(unchecked(seed * 37 + 11));
             Debug.Log($"RoomGenerator seed: {seed}", this);
 
             var pose = new Pose(transform.position, Quaternion.Euler(0f, RoomPlacement.SnapYaw(transform.eulerAngles.y), 0f));
@@ -281,6 +284,12 @@ namespace Roguelike.Level
                 }
             }
 
+            // Enemy spots are picked as the room appears, one room ahead of the player, at new places every run.
+            // Until enemies hook in (ADR 0004, #83) they're only drawn as gizmos.
+            var spots = new List<Vector3>();
+            SpawnSpotPicker.Pick(room, _definition, _spawnRandom, spots);
+            _spawnSpots[room] = spots;
+
             // Every exit starts behind a closed door, so rooms ahead never show a gap into nothing.
             foreach (DoorwaySocket exit in room.Doorways)
             {
@@ -317,6 +326,7 @@ namespace Roguelike.Level
             _parents.Remove(room);
             _entrances.Remove(room);
             _entranceDoors.Remove(room);
+            _spawnSpots.Remove(room);
 
             if (room != null)
             {
@@ -328,6 +338,18 @@ namespace Roguelike.Level
                 room.Entered -= HandleRoomEntered;
                 room.Cleared -= HandleRoomCleared;
                 Destroy(room.gameObject);
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = new Color(0.9f, 0.2f, 0.2f);
+            foreach (List<Vector3> spots in _spawnSpots.Values)
+            {
+                foreach (Vector3 spot in spots)
+                {
+                    Gizmos.DrawWireSphere(spot + Vector3.up, 1f);
+                }
             }
         }
     }
