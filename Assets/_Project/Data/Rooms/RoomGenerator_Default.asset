@@ -18,7 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: daec66b059cd21c46be8bc8e8249b7cd, type: 2}
   - {fileID: 11400000, guid: 735a03df2c77b90479099d26556807b5, type: 2}
   - {fileID: 11400000, guid: ff484838ca0b7cc4ca07931c30526876, type: 2}
-  - {fileID: 11400000, guid: cf104904d15a4db48b8ab789f7ad6a6d, type: 2}
+  - {fileID: 11400000, guid: 1fae82bfcd6e5d6458426929418efb15, type: 2}
   _doors:
   - {fileID: 7331511826231909921, guid: 8e39f07d72a27814a986507bf569e45e, type: 3}
   - {fileID: 1236059546255654414, guid: fc781b764ac50cd40ab98f02b848e336, type: 3}

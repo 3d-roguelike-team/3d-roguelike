@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a1d34844fd0cfa43a04b5a7384560a6, type: 3}
-  m_Name: RoomDef_Arena
+  m_Name: RoomDef_Ramp
   m_EditorClassIdentifier: Roguelike.Level::Roguelike.Level.RoomDefinition
-  _prefab: {fileID: 4141259081540433402, guid: ac69355b807ba1c4faddb0d658e4e71b, type: 3}
+  _prefab: {fileID: 6842890289490030884, guid: b15b9889f6e3fd04e837eed4c8e28daf, type: 3}
   _type: 0
-  _weight: 0.5
+  _weight: 1

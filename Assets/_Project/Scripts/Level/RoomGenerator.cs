@@ -199,7 +199,7 @@ namespace Roguelike.Level
                 {
                     int index = (first + i) % count;
                     DoorwaySocket socket = prefab.Doorways[index];
-                    if (socket == null || !Mathf.Approximately(socket.Width, exit.Width) || !Mathf.Approximately(socket.Height, exit.Height))
+                    if (socket == null || socket.ExitOnly || !Mathf.Approximately(socket.Width, exit.Width) || !Mathf.Approximately(socket.Height, exit.Height))
                     {
                         continue;
                     }
