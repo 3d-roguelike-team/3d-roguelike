@@ -1,0 +1,230 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &418714762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 418714768}
+  - component: {fileID: 418714767}
+  - component: {fileID: 418714766}
+  - component: {fileID: 418714765}
+  - component: {fileID: 418714764}
+  - component: {fileID: 418714763}
+  - component: {fileID: 418714770}
+  - component: {fileID: 418714769}
+  m_Layer: 0
+  m_Name: EffectVisuals
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &418714763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbea16ac6e6b4ca99b4ad9bf6406052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.LightningChainVisual
+  _frames:
+  - {fileID: 2800000, guid: c7a08dccb8ad243209974ab5671d196f, type: 3}
+  - {fileID: 2800000, guid: 8923b637835e4412fb511173f76f68a4, type: 3}
+  - {fileID: 2800000, guid: befdd9ccd281945b98e7f96eabe78880, type: 3}
+  _materialOverride: {fileID: 0}
+  _color: {r: 1, g: 1, b: 1, a: 1}
+  _framesPerSecond: 20
+  _width: 0.3
+  _tileLength: 1.2
+  _heightOffset: 1
+  _jaggedness: 0.25
+  _duration: 0.35
+  _strikeHeight: 6
+--- !u!114 &418714764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ec000a88783b47e498a940940da3630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.CritVisual
+  _look:
+    PrefabOverride: {fileID: 0}
+    Frames:
+    - {fileID: 21300000, guid: 3e8dc855e80ca4555a41529c35c3bdb6, type: 3}
+    - {fileID: 21300000, guid: cba01d36b712e46ed92e427b6e085757, type: 3}
+    - {fileID: 21300000, guid: 3b113ce9311e94060a19fb31beb59659, type: 3}
+    - {fileID: 21300000, guid: e30b33ebc12ad46e499e19141a543a08, type: 3}
+    FramesPerSecond: 18
+    WorldSize: 0.6
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    TowardCamera: 0.5
+    FaceCamera: 1
+    PrefabLifetime: 1
+    HoldFrame: -1
+    HoldSeconds: 0
+  _aboveHead: 1
+  _heightAboveHead: 0.35
+  _sideJitter: 0.2
+  _doubleCritSize: 1.6
+  _doubleCritTint: {r: 1, g: 0.35, b: 0.9, a: 1}
+--- !u!114 &418714765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1c912f602ae246788e184b98cc0ea89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.PoisonVisual
+  _look:
+    PrefabOverride: {fileID: 0}
+    Frames:
+    - {fileID: 21300000, guid: ade43aa21a6f54ac7940914e5197948e, type: 3}
+    - {fileID: 21300000, guid: 18457421654c342169ca77fd502e5765, type: 3}
+    - {fileID: 21300000, guid: 5e25f9d0726c94131958eec35364e5d5, type: 3}
+    - {fileID: 21300000, guid: 83f26a484652142229a549e338a0d64e, type: 3}
+    FramesPerSecond: 8
+    WorldSize: 0.8
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    TowardCamera: 0.5
+    FaceCamera: 1
+    PrefabLifetime: 1
+    HoldFrame: -1
+    HoldSeconds: 0
+  _anchor: 1
+  _extraHeight: 0.2
+--- !u!114 &418714766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fab5aa7cd5bd433cba9bb48b4de1e5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.WrathCurseMarkVisual
+  _look:
+    PrefabOverride: {fileID: 0}
+    Frames:
+    - {fileID: 21300000, guid: 40f9df21c7fae407b82ca81e454365fb, type: 3}
+    - {fileID: 21300000, guid: 83fb3106ef8144df9bcf23cbbbeb8b9b, type: 3}
+    FramesPerSecond: 6
+    WorldSize: 0.5
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    TowardCamera: 0.5
+    FaceCamera: 1
+    PrefabLifetime: 1
+    HoldFrame: -1
+    HoldSeconds: 0
+  _anchor: 2
+  _extraHeight: 0.4
+--- !u!114 &418714767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11804b6f4c5b42549d6889bf0a78f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.WrathExplosionVisual
+  _look:
+    PrefabOverride: {fileID: 0}
+    Frames:
+    - {fileID: 21300000, guid: e25d9c679db324b8a9ae3431b1910cd6, type: 3}
+    - {fileID: 21300000, guid: 0c0f4852901974aafb2573ef66e6abce, type: 3}
+    - {fileID: 21300000, guid: ad8e1f1d7b7b34819926f422aec51556, type: 3}
+    - {fileID: 21300000, guid: e3e9ff6f235e54116977355df55a56cf, type: 3}
+    - {fileID: 21300000, guid: e3db180b470004bbfa8bfe51191e4c1f, type: 3}
+    - {fileID: 21300000, guid: 32b96bb8abe544b8f835f3978df503cd, type: 3}
+    FramesPerSecond: 16
+    WorldSize: 1
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    TowardCamera: 0.5
+    FaceCamera: 1
+    PrefabLifetime: 1
+    HoldFrame: 2
+    HoldSeconds: 0.12
+  _matchDamageRadius: 1
+  _sizePerDiameter: 1
+  _heightOffset: 0.5
+--- !u!4 &418714768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &418714770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9937a2005304fe8a8377ef9735a7f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.CannonExplosionVisual
+  _look:
+    PrefabOverride: {fileID: 0}
+    Frames:
+    - {fileID: 21300000, guid: cc8251b96c78849869087d95141b14bc, type: 3}
+    - {fileID: 21300000, guid: 9bfa81c030cb945c188a535fc9bf8042, type: 3}
+    - {fileID: 21300000, guid: 85f492f66f9b442b8bcd47bb93f10902, type: 3}
+    - {fileID: 21300000, guid: a04f3d30d527b4434964fb4f12808074, type: 3}
+    - {fileID: 21300000, guid: 7d072e9c67f334ec89c16243523951c3, type: 3}
+    - {fileID: 21300000, guid: 1af4e227606e44338a36e3da79c516c0, type: 3}
+    - {fileID: 21300000, guid: 47476682e5e6345768effa1ebd92bd0a, type: 3}
+    FramesPerSecond: 16
+    WorldSize: 1
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    TowardCamera: 0.5
+    FaceCamera: 1
+    PrefabLifetime: 1
+    HoldFrame: -1
+    HoldSeconds: 0
+  _matchDamageRadius: 1
+  _sizePerDiameter: 1
+  _heightOffset: 0.3
+--- !u!114 &418714769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418714762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7fa817e8324c4f478d76ecc58573e3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.EffectVisuals.FireZoneVisual
