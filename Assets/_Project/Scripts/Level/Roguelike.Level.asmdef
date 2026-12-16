@@ -1,7 +1,9 @@
 {
   "name": "Roguelike.Level",
   "rootNamespace": "Roguelike.Level",
-  "references": [],
+  "references": [
+    "GUID:4eaf9772c63b6764880080b71441c19c"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

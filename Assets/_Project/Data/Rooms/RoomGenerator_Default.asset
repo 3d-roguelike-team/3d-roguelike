@@ -19,9 +19,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 735a03df2c77b90479099d26556807b5, type: 2}
   - {fileID: 11400000, guid: ff484838ca0b7cc4ca07931c30526876, type: 2}
   - {fileID: 11400000, guid: 1fae82bfcd6e5d6458426929418efb15, type: 2}
+  _combatRoomsPerStage: 4
+  _bossRoom: {fileID: 11400000, guid: d4dc7f5c1064f9d4487409d2f933baac, type: 2}
+  _shopRoom: {fileID: 11400000, guid: 0c9cf77f092c97942a11867b8e71dd0a, type: 2}
+  _shopExitDelay: 3
   _doors:
   - {fileID: 7331511826231909921, guid: 8e39f07d72a27814a986507bf569e45e, type: 3}
   - {fileID: 1236059546255654414, guid: fc781b764ac50cd40ab98f02b848e336, type: 3}
+  _clearFightsWithoutEnemies: 1
   _placeholderClearDelay: 0
   _maxSpawnsPerRoom: 16
   _spawnSpacing: 7
