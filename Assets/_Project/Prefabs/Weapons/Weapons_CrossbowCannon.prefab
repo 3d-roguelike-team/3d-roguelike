@@ -208,13 +208,13 @@ MonoBehaviour:
   _weakpointMask:
     serializedVersion: 2
     m_Bits: 0
-  _ballSpeed: 25
-  _gravity: 0
+  _ballSpeed: 80
+  _gravity: 25
   _ballRadius: 0.2
   _ballVisualPrefab: {fileID: 0}
   _launchDelay: 0
   _reloadRightAfterFiring: 1
-  _splashRadius: 2
+  _splashRadius: 0.5
   _splashMask:
     serializedVersion: 2
     m_Bits: 4294967295
