@@ -1,0 +1,21 @@
+{
+  "name": "Roguelike.Bootstrap",
+  "rootNamespace": "Roguelike.Bootstrap",
+  "references": [
+    "Roguelike.Core",
+    "Roguelike.Player",
+    "Roguelike.Level",
+    "Roguelike.Run",
+    "Roguelike.Meta",
+    "Roguelike.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
