@@ -64,8 +64,9 @@ namespace Roguelike.Combat
         // How far the blast reaches from where the ball burst.
         [Min(0f)] [SerializeField] private float _splashRadius = 2.5f;
 
-        // Layers searched for enemies in the blast. Everything by default; anything without health is ignored.
-        [SerializeField] private LayerMask _splashMask = ~0;
+        // Layers searched for enemies in the blast. Everything except the Player layer (6) by default, so your own
+        // blast never hurts you; anything without health is ignored.
+        [SerializeField] private LayerMask _splashMask = ~(1 << 6);
 
         private readonly Collider[] _overlapBuffer = new Collider[MaxSplashTargets];
         private readonly List<IDamageable> _victims = new List<IDamageable>(MaxSplashTargets);

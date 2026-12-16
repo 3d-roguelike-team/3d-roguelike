@@ -217,7 +217,7 @@ MonoBehaviour:
   _splashRadius: 0.5
   _splashMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4294967231
 --- !u!114 &4576774237608197876
 MonoBehaviour:
   m_ObjectHideFlags: 0

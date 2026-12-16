@@ -312,10 +312,6 @@ namespace Roguelike.Combat.Attachments
             float damageBeforeCrossEyes = damage;
             damage = _crossbow.ApplyCrossEyes(damage);
             bool isCrossEyesCrit = damage > damageBeforeCrossEyes;
-            if (isCrossEyesCrit)
-            {
-                CombatEffectEvents.RaiseCrit(target as Component, point, false);
-            }
 
             if (!canKill)
             {
@@ -324,6 +320,12 @@ namespace Roguelike.Combat.Attachments
                 {
                     return;
                 }
+            }
+
+            // Announced only once the hit is sure to land, so no crit pops up on a hit that "can't kill" cancelled.
+            if (isCrossEyesCrit)
+            {
+                CombatEffectEvents.RaiseCrit(target as Component, point, false);
             }
 
             target.TakeDamage(damage, point, Vector3.up, this);

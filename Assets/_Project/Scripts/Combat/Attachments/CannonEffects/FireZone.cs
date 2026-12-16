@@ -13,6 +13,8 @@ namespace Roguelike.Combat.Attachments
     {
         private const float TickInterval = 0.5f;
         private const int MaxTargets = 64;
+        // Everything except the Player layer (6), so standing in your own fire patch doesn't hurt you.
+        private const int TargetMask = ~(1 << 6);
 
         private static readonly Collider[] OverlapBuffer = new Collider[MaxTargets];
         private static readonly List<IDamageable> InsideThisTick = new List<IDamageable>(MaxTargets);
@@ -88,7 +90,7 @@ namespace Roguelike.Combat.Attachments
             // A sphere big enough to hold the whole patch cylinder; the exact check is below.
             float searchRadius = Mathf.Sqrt(_radius * _radius + _height * _height);
             int count = Physics.OverlapSphereNonAlloc(center + _normal * (_height * 0.5f), searchRadius, OverlapBuffer,
-                ~0, QueryTriggerInteraction.Ignore);
+                TargetMask, QueryTriggerInteraction.Ignore);
 
             InsideThisTick.Clear();
             for (int i = 0; i < count; i++)

@@ -28,8 +28,9 @@ namespace Roguelike.Combat.Attachments
         // How far the poison can jump from the enemy that was hit, as a multiple of the cannon's CURRENT blast radius.
         // 1.5 = one and a half times the blast radius, so it grows with blast-size upgrades.
         [Min(0f)] [SerializeField] private float _cannonSpreadRadiusMultiplier = 1.5f;
-        // Layers searched for enemies to spread to. Everything by default; set it to the Enemy layer once enemies use it.
-        [SerializeField] private LayerMask _cannonSpreadMask = ~0;
+        // Layers searched for enemies to spread to. Everything except the Player layer (6) by default, so the poison
+        // never jumps to you; set it to the Enemy layer once enemies use it.
+        [SerializeField] private LayerMask _cannonSpreadMask = ~(1 << 6);
 
         // Reused between spreads so finding nearby enemies doesn't allocate. Big enough for a crowded room;
         // if there were ever more colliders in range than this, the extra ones would simply be skipped.

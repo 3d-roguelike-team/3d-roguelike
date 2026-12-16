@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Roguelike.Core;
 using UnityEngine;
@@ -34,6 +35,10 @@ namespace Roguelike.Combat.Attachments
         // Hard limit: no enemy farther than this from the enemy the arrow hit can be struck, however many jumps.
         [SerializeField] private float _maxDistanceFromFirstTarget = 16f;
 
+        // Pause before each jump, so the chain visibly travels from enemy to enemy. The bolt and its damage land
+        // together. 0 = every jump in the same frame, like before.
+        [Min(0f)] [SerializeField] private float _jumpDelay = 0.06f;
+
         [Header("Damage (per strike, the same for every jump)")]
         [SerializeField] private float _baseDamage = 7.5f;
         [SerializeField] private float _damagePerExtraStack = 5f;
@@ -44,7 +49,9 @@ namespace Roguelike.Combat.Attachments
 
         // Reused every strike so lightning never allocates memory.
         private static readonly Collider[] OverlapBuffer = new Collider[32];
-        private static readonly HashSet<IDamageable> AlreadyStruck = new HashSet<IDamageable>();
+        // Each chain needs its own "already struck" set now that chains play out over several frames and can overlap.
+        // Finished sets go back here for reuse, so lightning still doesn't allocate once a few are made.
+        private static readonly Stack<HashSet<IDamageable>> FreeStruckSets = new Stack<HashSet<IDamageable>>();
 
         public override void OnArrowHit(AttachmentInventory inventory, in ArrowHit hit, int stacks)
         {
@@ -57,15 +64,33 @@ namespace Roguelike.Combat.Attachments
             int maxJumps = _baseMaxJumps + stacks / _copiesPerExtraJump;
             float damage = Scaled(_baseDamage, _damagePerExtraStack, stacks);
 
-            AlreadyStruck.Clear();
-            IDamageable current = hit.Target;
-            Vector3 currentPosition = hit.TargetComponent.transform.position;
-            Vector3 firstPosition = currentPosition;
+            IDamageable first = hit.Target;
+            Vector3 firstPosition = hit.TargetComponent.transform.position;
 
-            // First strike on the enemy the arrow hit.
-            AlreadyStruck.Add(current);
-            CombatEffectEvents.RaiseLightningStruck(currentPosition);
-            inventory.DealItemDamage(current, damage, currentPosition, true, DamageSource.Lightning);
+            HashSet<IDamageable> struck = FreeStruckSets.Count > 0 ? FreeStruckSets.Pop() : new HashSet<IDamageable>();
+            struck.Clear();
+
+            // First strike on the enemy the arrow hit, right away.
+            struck.Add(first);
+            CombatEffectEvents.RaiseLightningStruck(firstPosition);
+            inventory.DealItemDamage(first, damage, firstPosition, true, DamageSource.Lightning);
+
+            if (maxJumps <= 0)
+            {
+                FreeStruckSets.Push(struck);
+                return;
+            }
+
+            // The jumps play out over the next few frames on the inventory (this effect is an asset, so it can't run
+            // a coroutine itself). If the inventory goes away mid-chain, the rest of the chain is simply dropped.
+            inventory.StartCoroutine(Chain(inventory, struck, firstPosition, chance, maxJumps, damage));
+        }
+
+        private IEnumerator Chain(AttachmentInventory inventory, HashSet<IDamageable> struck, Vector3 firstPosition,
+            float chance, int maxJumps, float damage)
+        {
+            Vector3 currentPosition = firstPosition;
+            WaitForSeconds wait = _jumpDelay > 0f ? new WaitForSeconds(_jumpDelay) : null;
 
             for (int jump = 0; jump < maxJumps; jump++)
             {
@@ -75,7 +100,13 @@ namespace Roguelike.Combat.Attachments
                     break;
                 }
 
-                if (!TryPickRandomUnstruck(currentPosition, firstPosition, out IDamageable next, out Vector3 nextPosition))
+                if (wait != null)
+                {
+                    yield return wait;
+                }
+
+                if (!TryPickRandomUnstruck(currentPosition, firstPosition, struck, out IDamageable next,
+                        out Vector3 nextPosition))
                 {
                     break;
                 }
@@ -83,18 +114,20 @@ namespace Roguelike.Combat.Attachments
                 // Visuals listen for this (see the EffectVisuals folder).
                 CombatEffectEvents.RaiseLightningJumped(currentPosition, nextPosition);
 
-                AlreadyStruck.Add(next);
+                struck.Add(next);
                 inventory.DealItemDamage(next, damage, nextPosition, true, DamageSource.Lightning);
-                current = next;
                 currentPosition = nextPosition;
             }
+
+            struck.Clear();
+            FreeStruckSets.Push(struck);
         }
 
         // Picks a random enemy near "from" that hasn't been struck yet and is still within the hard limit
         // around the first target. Every valid enemy has an equal chance, picked in one pass over the
         // nearby list with no extra memory (count the valid ones; the Nth valid one replaces the pick 1-in-N times).
-        private bool TryPickRandomUnstruck(Vector3 from, Vector3 firstPosition, out IDamageable picked,
-            out Vector3 pickedPosition)
+        private bool TryPickRandomUnstruck(Vector3 from, Vector3 firstPosition, HashSet<IDamageable> struck,
+            out IDamageable picked, out Vector3 pickedPosition)
         {
             picked = null;
             pickedPosition = from;
@@ -107,7 +140,7 @@ namespace Roguelike.Combat.Attachments
             for (int i = 0; i < count; i++)
             {
                 IDamageable candidate = OverlapBuffer[i].GetComponentInParent<IDamageable>();
-                if (candidate == null || candidate.IsDead || AlreadyStruck.Contains(candidate))
+                if (candidate == null || candidate.IsDead || struck.Contains(candidate))
                 {
                     continue;
                 }
