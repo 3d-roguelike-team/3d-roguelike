@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,8 +7,10 @@ namespace Roguelike.Level
 {
     /// <summary>
     /// Builds the level as the player goes (ADR 0003). The start room spawns with a room at every exit.
-    /// When the player steps into one of those, every other branch is removed and the new room's exits
-    /// are filled. Only forward moves count, so there is no backtracking and no dead ends.
+    /// When the player steps into one of those, the door behind them closes, every other branch is removed
+    /// and the new room's exits are filled. Every room spawns with a closed door on each exit, and those open
+    /// once the player is inside and the room is cleared. Only forward moves count, so there is no backtracking
+    /// and no dead ends.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class RoomGenerator : MonoBehaviour
@@ -26,18 +29,13 @@ namespace Roguelike.Level
         private readonly List<Room> _rooms = new List<Room>();
         private readonly Dictionary<Room, Room> _parents = new Dictionary<Room, Room>();
         private readonly Dictionary<Room, DoorwaySocket> _entrances = new Dictionary<Room, DoorwaySocket>();
+        private readonly Dictionary<Room, Door> _entranceDoors = new Dictionary<Room, Door>();
+        private readonly Dictionary<DoorwaySocket, Door> _exitDoors = new Dictionary<DoorwaySocket, Door>();
         private readonly List<RoomDefinition> _candidates = new List<RoomDefinition>();
         private System.Random _random;
+        private System.Random _doorRandom;
+        private int _layoutSeed;
         private Room _current;
-
-        /// <summary>The room the player is in.</summary>
-        public Room CurrentRoom => _current;
-
-        /// <summary>Seed of the current layout.</summary>
-        public int Seed { get; private set; }
-
-        /// <summary>Raised when the player moves forward into a new room, after its exits are filled.</summary>
-        public event Action<Room> RoomEntered;
 
         private void Start()
         {
@@ -58,18 +56,23 @@ namespace Roguelike.Level
                 return;
             }
 
-            Seed = seed;
+            _layoutSeed = seed;
             _random = new System.Random(seed);
+
+            // Separate stream, so door picks never change the room layout for a given seed.
+            _doorRandom = new System.Random(unchecked(seed * 31 + 7));
             Debug.Log($"RoomGenerator seed: {seed}", this);
 
             var pose = new Pose(transform.position, Quaternion.Euler(0f, RoomPlacement.SnapYaw(transform.eulerAngles.y), 0f));
-            _current = Spawn(_definition.StartRoom, pose, null, -1);
+            _current = Spawn(_definition.StartRoom, pose, null, null, -1);
             SpawnExits(_current);
+            _current.MarkCleared();
         }
 
         /// <summary>Removes every room this generator spawned.</summary>
         public void Clear()
         {
+            StopAllCoroutines();
             for (int i = _rooms.Count - 1; i >= 0; i--)
             {
                 Despawn(_rooms[i]);
@@ -94,7 +97,15 @@ namespace Roguelike.Level
             Room previous = _current;
             _current = room;
 
-            // Keep the room behind for now so the floor doesn't vanish while the player is still in the doorway.
+            // Lock the way back. The room's trigger sits inside its walls, so the player is clear of the doorway.
+            // The door belongs to the room behind, so hand it to this room before that one is removed.
+            if (_entranceDoors.TryGetValue(room, out Door entranceDoor))
+            {
+                entranceDoor.Close();
+                entranceDoor.transform.SetParent(room.transform, true);
+            }
+
+            // Keep the room behind until the next step, so it doesn't vanish while its door is still closing.
             // Everything older, and every branch not taken, goes.
             for (int i = _rooms.Count - 1; i >= 0; i--)
             {
@@ -106,7 +117,33 @@ namespace Roguelike.Level
             }
 
             SpawnExits(room);
-            RoomEntered?.Invoke(room);
+
+            // Placeholder until enemies exist: nothing to fight, so the room clears on a timer.
+            StartCoroutine(ClearAfter(room, _definition.PlaceholderClearDelay));
+        }
+
+        private IEnumerator ClearAfter(Room room, float delay)
+        {
+            if (delay > 0f)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+
+            if (room != null)
+            {
+                room.MarkCleared();
+            }
+        }
+
+        private void HandleRoomCleared(Room room)
+        {
+            foreach (Room child in _rooms)
+            {
+                if (_parents.TryGetValue(child, out Room parent) && parent == room && _entranceDoors.TryGetValue(child, out Door door))
+                {
+                    door.Open();
+                }
+            }
         }
 
         private void SpawnExits(Room room)
@@ -129,13 +166,14 @@ namespace Roguelike.Level
                 }
                 else
                 {
-                    Debug.LogWarning($"No room fits {room.name}/{exit.name}. It stays open until doors can seal it.", exit);
+                    // Its door was placed closed when the room spawned and never opens.
+                    Debug.LogWarning($"No room fits {room.name}/{exit.name}, so it stays sealed.", exit);
                 }
             }
 
             if (exits > 0 && filled == 0)
             {
-                Debug.LogError($"Dead end: no room fits any exit of {room.name} (seed {Seed}).", room);
+                Debug.LogError($"Dead end: no room fits any exit of {room.name} (seed {_layoutSeed}).", room);
             }
         }
 
@@ -172,7 +210,7 @@ namespace Roguelike.Level
                         continue;
                     }
 
-                    Spawn(prefab, pose, parent, index);
+                    Spawn(prefab, pose, parent, exit, index);
                     return true;
                 }
             }
@@ -219,19 +257,58 @@ namespace Roguelike.Level
             return result;
         }
 
-        private Room Spawn(Room prefab, Pose pose, Room parent, int entranceIndex)
+        private Room Spawn(Room prefab, Pose pose, Room parent, DoorwaySocket parentExit, int entranceIndex)
         {
             Room room = Instantiate(prefab, pose.position, pose.rotation, transform);
             room.Entered += HandleRoomEntered;
+            room.Cleared += HandleRoomCleared;
             _rooms.Add(room);
 
+            DoorwaySocket entrance = parent != null ? room.Doorways[entranceIndex] : null;
             if (parent != null)
             {
                 _parents[room] = parent;
-                _entrances[room] = room.Doorways[entranceIndex];
+                _entrances[room] = entrance;
+
+                // The way in already has a door: the parent's exit door. It opens when the parent is cleared.
+                if (_exitDoors.TryGetValue(parentExit, out Door door))
+                {
+                    _entranceDoors[room] = door;
+                    if (parent.IsCleared)
+                    {
+                        door.Open();
+                    }
+                }
+            }
+
+            // Every exit starts behind a closed door, so rooms ahead never show a gap into nothing.
+            foreach (DoorwaySocket exit in room.Doorways)
+            {
+                if (exit != null && exit != entrance)
+                {
+                    SpawnClosedDoor(room, exit);
+                }
             }
 
             return room;
+        }
+
+        private void SpawnClosedDoor(Room owner, DoorwaySocket socket)
+        {
+            IReadOnlyList<Door> doors = _definition.Doors;
+            if (doors.Count == 0)
+            {
+                return;
+            }
+
+            Door prefab = doors[_doorRandom.Next(doors.Count)];
+            if (prefab == null)
+            {
+                return;
+            }
+
+            // Prefabs are saved closed, so a new door needs no setup.
+            _exitDoors[socket] = Instantiate(prefab, socket.Position, socket.transform.rotation, owner.transform);
         }
 
         private void Despawn(Room room)
@@ -239,10 +316,17 @@ namespace Roguelike.Level
             _rooms.Remove(room);
             _parents.Remove(room);
             _entrances.Remove(room);
+            _entranceDoors.Remove(room);
 
             if (room != null)
             {
+                foreach (DoorwaySocket socket in room.Doorways)
+                {
+                    _exitDoors.Remove(socket);
+                }
+
                 room.Entered -= HandleRoomEntered;
+                room.Cleared -= HandleRoomCleared;
                 Destroy(room.gameObject);
             }
         }

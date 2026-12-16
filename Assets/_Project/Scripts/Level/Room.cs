@@ -19,19 +19,43 @@ namespace Roguelike.Level
         [Tooltip("The space this room takes up, relative to the room's root. Used to stop rooms overlapping and as the enter trigger. Should cover the walls, not the doorway sockets sticking out.")]
         [SerializeField] private Bounds _localBounds = new Bounds(new Vector3(0f, 2.5f, 0f), new Vector3(22f, 5f, 22f));
 
+        [Tooltip("How far inside the walls the enter trigger starts, in meters, so the door behind only closes once the player is clear of the doorway.")]
+        [SerializeField, Min(0f)] private float _triggerInset = 2.5f;
+
         public IReadOnlyList<DoorwaySocket> Doorways => _doorways;
         public Bounds LocalBounds => _localBounds;
 
-        /// <summary>Raised when a collider enters this room's bounds. Listeners decide who counts.</summary>
+        /// <summary>True once the room's fight is over and its exits may open.</summary>
+        public bool IsCleared { get; private set; }
+
+        /// <summary>Raised when a collider enters this room's trigger. Listeners decide who counts.</summary>
         public event Action<Room, Collider> Entered;
+
+        /// <summary>Raised once, when the room is marked cleared.</summary>
+        public event Action<Room> Cleared;
 
         private void Awake()
         {
-            // The bounds are the single source of truth; the trigger always matches them.
+            // The bounds are the single source of truth; the trigger always matches them, pulled in from the walls.
             var trigger = GetComponent<BoxCollider>();
             trigger.isTrigger = true;
             trigger.center = _localBounds.center;
-            trigger.size = _localBounds.size;
+            Vector3 size = _localBounds.size;
+            size.x = Mathf.Max(0.1f, size.x - _triggerInset * 2f);
+            size.z = Mathf.Max(0.1f, size.z - _triggerInset * 2f);
+            trigger.size = size;
+        }
+
+        /// <summary>Marks the room cleared, once. Whatever runs the room's fight calls this.</summary>
+        public void MarkCleared()
+        {
+            if (IsCleared)
+            {
+                return;
+            }
+
+            IsCleared = true;
+            Cleared?.Invoke(this);
         }
 
         private void OnTriggerEnter(Collider other)
