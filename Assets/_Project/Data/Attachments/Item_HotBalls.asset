@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523679378ffaf4420ba34bafbf6a94fb, type: 3}
+  m_Name: Item_HotBalls
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.Attachments.AttachmentDefinition
+  _id: hot_balls
+  _displayName: Hot Balls
+  _description: Cannon blasts set enemies on fire and leave burning ground.
+  _rarity: 1
+  _icon: {fileID: 0}
+  _unlockedByDefault: 1
+  _weapon: 1
+  _maxStacks: 0
+  _modifiersPerStack: []
+  _effects:
+  - {fileID: 11400000, guid: 56921cf699cd44ef19d467a19d5a2b07, type: 2}

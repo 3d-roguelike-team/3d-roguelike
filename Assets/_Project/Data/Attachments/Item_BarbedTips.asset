@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 523679378ffaf4420ba34bafbf6a94fb, type: 3}
+  m_Name: Item_BarbedTips
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.Attachments.AttachmentDefinition
+  _id: barbed_tips
+  _displayName: Barbed Tips
+  _description: Cannon blasts rip out stuck bolts, dealing damage for each one.
+  _rarity: 1
+  _icon: {fileID: 0}
+  _unlockedByDefault: 1
+  _weapon: 1
+  _maxStacks: 0
+  _modifiersPerStack: []
+  _effects:
+  - {fileID: 11400000, guid: 77c0f9ca66db3401bb24fd7ff4a76718, type: 2}
