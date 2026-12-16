@@ -149,6 +149,8 @@ GameObject:
   - component: {fileID: 1750143426243418174}
   - component: {fileID: 6624927271919979314}
   - component: {fileID: 3970043530700733435}
+  - component: {fileID: -7112446646109580229}
+  - component: {fileID: 4029756971529008866}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -236,3 +238,28 @@ MonoBehaviour:
   _camera: {fileID: 7320234826924486153}
   _movement: {fileID: 6624927271919979314}
   _lockCursor: 1
+--- !u!114 &-7112446646109580229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6113532978725618193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f096d5271d5dff499389e53a51a23b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Player::Roguelike.Player.PlayerStats
+  _definition: {fileID: 11400000, guid: 3a3faccd6383be84e987c6b91efda03e, type: 2}
+--- !u!114 &4029756971529008866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6113532978725618193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c50e9c864984d64e981031a8522ae13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Player::Roguelike.Player.PlayerHealth
