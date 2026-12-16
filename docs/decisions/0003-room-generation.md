@@ -16,7 +16,7 @@ Locking rooms behind you also rules out dead ends: a branch with no way forward 
 4. **Seeded.** Each run has one seed, and all generation uses it, so the same seed always builds the same rooms. This makes bugs reproducible and the rules testable in EditMode tests.
 5. **Building standards.**
    - Doorways are 3 m wide and 4 m tall.
-   - A doorway socket sits at the bottom-centre of the opening, on the outer face of the wall, with its forward axis pointing out of the room.
+   - A doorway socket sits at the bottom-center of the opening, on the outer face of the wall, with its forward axis pointing out of the room.
    - Rooms are built on a 1 m grid.
 6. **What a room prefab contains:** a `Room` component (its doorways and bounds), markers for enemy spawn points, and a NavMesh baked into the prefab. Rooms use realtime lights or light probes, because baked lightmaps don't carry over to rooms spawned at runtime.
 7. **Module boundaries.**
