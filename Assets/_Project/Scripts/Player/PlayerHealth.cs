@@ -14,6 +14,8 @@ namespace Roguelike.Player
     public sealed class PlayerHealth : MonoBehaviour, IDamageable
     {
         private PlayerStats _playerStats;
+        private PlayerMovement _movement;
+        private PlayerLook _look;
         private HealthPool _health;
 
         public float CurrentHealth => _health.Current;
@@ -28,6 +30,8 @@ namespace Roguelike.Player
         private void Awake()
         {
             _playerStats = GetComponent<PlayerStats>();
+            _movement = GetComponent<PlayerMovement>();
+            _look = GetComponent<PlayerLook>();
             _health = new HealthPool(_playerStats.Stats);
         }
 
@@ -75,6 +79,17 @@ namespace Roguelike.Player
 
         private void Die()
         {
+            // A dead player stops moving and looking, so the camera holds still while the death screen is up.
+            if (_movement != null)
+            {
+                _movement.InputEnabled = false;
+            }
+
+            if (_look != null)
+            {
+                _look.InputEnabled = false;
+            }
+
             Died?.Invoke();
             EventBus<PlayerDied>.Raise(new PlayerDied());
         }
