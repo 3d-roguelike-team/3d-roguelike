@@ -101,6 +101,17 @@ namespace Roguelike.Tests.EditMode
             Assert.AreEqual(150f, health.MaxHealth, 0.001f);
         }
 
+        [Test]
+        public void IncomingDamageMultiplier_ScalesDamageTaken()
+        {
+            var health = CreateInitializedHealth(destroyOnDeath: false);
+            health.IncomingDamageMultiplier = 0.5f;
+
+            health.TakeDamage(40f, Vector3.zero, Vector3.up);
+
+            Assert.AreEqual(80f, health.CurrentHealth, 0.001f);
+        }
+
         private EnemyHealth CreateInitializedHealth(bool destroyOnDeath)
         {
             var health = _enemyObject.AddComponent<EnemyHealth>();

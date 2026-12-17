@@ -20,12 +20,23 @@ namespace Roguelike.Enemies
         private readonly StatBlock _stats = new StatBlock();
         private float _currentHealth;
         private bool _isInitialized;
+        private float _incomingDamageMultiplier = 1f;
 
         public StatBlock Stats => _stats;
         public EnemyDefinition Definition => _definition;
         public float CurrentHealth => _currentHealth;
         public float MaxHealth => _stats.Get(StatType.MaxHealth);
         public bool IsDead => _currentHealth <= 0f;
+
+        /// <summary>
+        /// Scales every incoming hit. Set by this enemy's AI for defensive states, such as the Fodder's shield
+        /// while moving (0.5). Not a stat, because it describes what the enemy is doing right now.
+        /// </summary>
+        public float IncomingDamageMultiplier
+        {
+            get => _incomingDamageMultiplier;
+            set => _incomingDamageMultiplier = Mathf.Max(0f, value);
+        }
 
         // Used by health bars, hit effects, and other local enemy components.
         public event Action<float, float> HealthChanged;
@@ -84,6 +95,8 @@ namespace Roguelike.Enemies
         /// </summary>
         public void TakeDamage(float amount, Vector3 hitPoint, Vector3 hitNormal, object source = null)
         {
+            amount *= _incomingDamageMultiplier;
+
             // Ignore invalid damage and prevent damage after the enemy has died.
             if (IsDead || amount <= 0f)
             {
