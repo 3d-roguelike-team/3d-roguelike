@@ -15,8 +15,8 @@ namespace Roguelike.Level
     /// and no dead ends.
     /// Rooms follow the stage plan (ADR 0004): combat rooms, a boss room, a shop, repeating. Every placement looks
     /// one room ahead, so a room is only placed where the next room is sure to fit behind it.
-    /// Raises the Core events <see cref="RoomEntered"/>, <see cref="StageStarted"/>, <see cref="ShopEntered"/> and
-    /// <see cref="ShopExited"/>, and opens a fight room's exits when Enemies raises <see cref="RoomCleared"/>.
+    /// Raises the Core events <see cref="RoomPrepared"/>, <see cref="RoomEntered"/>, <see cref="StageStarted"/>,
+    /// <see cref="ShopEntered"/> and <see cref="ShopExited"/>, and opens a fight room's exits when Enemies raises <see cref="RoomCleared"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class RoomGenerator : MonoBehaviour
@@ -402,10 +402,16 @@ namespace Roguelike.Level
             }
 
             // Enemy spots are picked as the room appears, one room ahead of the player, at new places every run.
-            // They're drawn as gizmos for checking in the editor; the RoomPrepared event (#79) hands them to Enemies.
+            // They're drawn as gizmos for checking in the editor, and RoomPrepared hands them to Enemies.
             var spots = new List<Vector3>();
             SpawnSpotPicker.Pick(room, _definition, _spawnRandom, spots);
             _spawnSpots[room] = spots;
+
+            // The start room is cleared from the beginning, so it gets no enemies.
+            if (parent != null)
+            {
+                RaiseRoomPrepared(room, depth, spots);
+            }
 
             // Every exit starts behind a closed door, so rooms ahead never show a gap into nothing.
             foreach (DoorwaySocket exit in room.Doorways)
@@ -417,6 +423,34 @@ namespace Roguelike.Level
             }
 
             return room;
+        }
+
+        private void RaiseRoomPrepared(Room room, int depth, List<Vector3> spots)
+        {
+            RoomType type = StagePlan.KindAt(depth, _definition.CombatRoomsPerStage);
+            BossSpawnPoint boss = room.BossSpawn;
+
+            EventBus<RoomPrepared>.Raise(new RoomPrepared(
+                depth,
+                ToRoomKind(type),
+                room.transform,
+                spots,
+                boss != null,
+                boss != null ? boss.Position : Vector3.zero,
+                _spawnRandom.Next()));
+        }
+
+        private static RoomKind ToRoomKind(RoomType type)
+        {
+            switch (type)
+            {
+                case RoomType.Boss:
+                    return RoomKind.Boss;
+                case RoomType.Shop:
+                    return RoomKind.Shop;
+                default:
+                    return RoomKind.Combat;
+            }
         }
 
         private void SpawnClosedDoor(Room owner, DoorwaySocket socket)
