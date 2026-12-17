@@ -127,26 +127,6 @@ namespace Roguelike.Player
             }
         }
 
-        /// <summary>Replaces velocity entirely and cancels dash/slam (launchers, explosions).</summary>
-        public void Launch(Vector3 velocity)
-        {
-            CancelDash();
-            _slamming = false;
-            _velocity = velocity;
-            LaunchAirborne();
-        }
-
-        /// <summary>
-        /// Gives back double jump, air dash and wall jump. Intended for rewards such as
-        /// hitting an enemy in mid-air.
-        /// </summary>
-        public void RestoreAirAbilities()
-        {
-            _doubleJumpAvailable = true;
-            _airDashAvailable = true;
-            _wallJumpAvailable = true;
-        }
-
         public void Teleport(Vector3 position)
         {
             _controller.enabled = false;
@@ -197,8 +177,9 @@ namespace Roguelike.Player
 
         private void OnDisable()
         {
-            _dashing = false;
-            _sliding = false;
+            // End moves properly so DashEnded/SlideEnded still fire (sounds and effects don't get stuck).
+            CancelDash();
+            EndSlide();
             _slamming = false;
         }
 
@@ -728,14 +709,16 @@ namespace Roguelike.Player
                 direction = Vector3.RotateTowards(direction, wish.normalized, maxRadians, 0f).normalized;
             }
 
-            // Friction plus drag: fast slides bleed speed quicker, slow ones fade out.
-            speed = Mathf.Max(0f, speed - (_definition.SlideFriction + _definition.SlideDrag * speed) * dt);
-            horizontal = direction * speed;
-
             // Slopes: downhill speeds you up, uphill slows you down.
             Vector3 slopePull = Flatten(Vector3.ProjectOnPlane(
                 Vector3.down * (_definition.Gravity * _definition.SlideGravityScale), _groundNormal));
-            horizontal += slopePull * dt;
+
+            // Friction always; drag only on flat ground or uphill. Downhill, drag would cancel the slope's pull
+            // at a fairly low speed, so skipping it lets you keep building momentum all the way down.
+            bool downhill = Vector3.Dot(slopePull, direction) > Epsilon;
+            float drag = downhill ? 0f : _definition.SlideDrag * speed;
+            speed = Mathf.Max(0f, speed - (_definition.SlideFriction + drag) * dt);
+            horizontal = direction * speed + slopePull * dt;
 
             // Slopes can't push you past the top slide speed (speed you already had is kept).
             float cap = Mathf.Max(_definition.SlideMaxSpeed, speed);
