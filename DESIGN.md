@@ -124,7 +124,7 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 
 | Type | Description | Behavior |
 |---|---|---|
-| **Fodder: Robot Peasant** (with cap) | Basic, plentiful | TBD: melee rush? |
+| **Fodder: Robot Peasant** (with cap) | Basic, plentiful | Dual-range robot drone: melee attack up close, ranged attack (fires a `FodderProjectile`) at distance. **Shielded while moving** — takes 0.5× damage. See 5.1. |
 | **Elite / Lead** | Stronger, leads groups | TBD: buffs nearby fodder? ranged? |
 | **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's center. |
 
@@ -132,6 +132,16 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 - Enemy health, speed and damage are multiplied by the current **difficulty** value (see 6.2).
 - Enemies **spawn asleep**: they are placed when their room is generated and stand still until the player enters that room (6.3).
 - Hits and kills show **blood** effects.
+
+### 5.1 Fodder behavior (resolved)
+
+The Fodder is a robot drone with two attacks and a movement defense state:
+
+- **Ranged attack:** when the player is outside melee range, it stops and fires a `FodderProjectile` (own sprite/animation). Has its own cooldown.
+- **Melee attack:** when the player is within melee range, it uses the close-range "grab" attack.
+- **Shielded while moving:** whenever the drone is in its move state (pathing toward or repositioning relative to the player) it is partially shielded and takes **0.5× incoming damage**. While stopped to attack (melee or ranged) it is unshielded and takes full damage. This rewards the player for catching it mid-attack.
+- Both attacks and the move/shielded state have art/animations already drafted (`Fodder.aseprite`, `FodderProjectile.aseprite`).
+- The shield multiplier and both ranges/cooldowns/damage values are **tuning**, so they live in the `EnemyDefinition` asset, not hardcoded.
 
 ---
 
