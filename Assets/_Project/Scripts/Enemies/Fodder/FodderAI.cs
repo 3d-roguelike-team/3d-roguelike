@@ -14,7 +14,7 @@ namespace Roguelike.Enemies.Fodder
     [DisallowMultipleComponent]
     [RequireComponent(typeof(EnemyHealth))]
     [RequireComponent(typeof(NavMeshAgent))]
-    public sealed class FodderAI : MonoBehaviour
+    public sealed class FodderAI : MonoBehaviour, IWakeable
     {
         // Target searches use physics, so they're spaced out rather than run every frame.
         private const float TargetSearchInterval = 0.25f;
@@ -78,10 +78,19 @@ namespace Roguelike.Enemies.Fodder
             _health.Died -= OnDied;
         }
 
-        /// <summary>Wakes a sleeping Fodder. Called by whatever spawns it when the player enters its room.</summary>
+        /// <summary>Puts the Fodder to sleep where it stands. The spawner calls this right after placing it.</summary>
+        public void Sleep()
+        {
+            if (_definition != null && _state != FodderState.Dead)
+            {
+                SetState(FodderState.Asleep);
+            }
+        }
+
+        /// <summary>Wakes a sleeping Fodder. The spawner calls this when the player enters its room.</summary>
         public void Wake()
         {
-            if (_state == FodderState.Asleep)
+            if (_definition != null && _state == FodderState.Asleep)
             {
                 SetState(FodderState.Idle);
             }
