@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3ad376d420674f9885ef4896c0d0d82, type: 3}
+  m_Name: Effect_EnvyPoison
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.Attachments.EnvyPoisonEffect
+  _baseDamagePercent: 0.02
+  _damagePercentPerExtraStack: 0.01
+  _baseDuration: 4
+  _durationPerExtraStack: 1
