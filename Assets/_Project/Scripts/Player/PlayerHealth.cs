@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Roguelike.Core;
 using Roguelike.Core.Events;
 using UnityEngine;
@@ -8,6 +9,8 @@ namespace Roguelike.Player
     /// <summary>
     /// Makes the player damageable. Max health comes from <see cref="PlayerStats"/>,
     /// and <see cref="PlayerDied"/> is raised on the EventBus when health reaches 0.
+    /// Any <see cref="IDamageBlocker"/> on the player (or a child), such as a shield item, gets the first
+    /// chance to absorb each hit.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerStats))]
@@ -17,6 +20,9 @@ namespace Roguelike.Player
         private PlayerMovement _movement;
         private PlayerLook _look;
         private HealthPool _health;
+
+        // Reused every hit, so checking for blockers doesn't allocate.
+        private readonly List<IDamageBlocker> _blockers = new List<IDamageBlocker>();
 
         public float CurrentHealth => _health.Current;
         public float MaxHealth => _health.MaxHealth;
@@ -48,6 +54,13 @@ namespace Roguelike.Player
         public void TakeDamage(float amount, Vector3 hitPoint, Vector3 hitNormal, object source = null)
         {
             if (IsDead || amount <= 0f)
+            {
+                return;
+            }
+
+            // Looked up per hit, not cached, so a shield added mid-run (on pickup) is found.
+            GetComponentsInChildren(_blockers);
+            if (DamageBlockers.TryBlock(_blockers, amount))
             {
                 return;
             }
