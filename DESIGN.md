@@ -52,7 +52,7 @@ A **stage** is 4 combat rooms, then a boss room, then a shop room (ADR 0004). St
 | Slide | Left Ctrl | Movement ability, see 3.2 |
 | Look | Mouse | First-person camera |
 | Fire | LMB | Hitscan (raycast) |
-| Utility | TBD | See 3.3 |
+| Utility | — | Covered by Dash (Shift), see 3.2/3.3. No separate utility ability (#41) |
 | Interact | E (TBD) | Shop, doors, pickups |
 
 All input goes through **Unity's Input System package** using one shared `InputActions` asset (see ARCHITECTURE.md).
@@ -67,7 +67,7 @@ Decided in #7. All tuning lives in `PlayerMovementDefinition`, and each ability 
 - **Ground slam:** in the code but **disabled**. Utility candidate (see 3.3).
 
 ### 3.3 Utility
-- **TBD.** Candidates: grenade, shield, grapple, ground slam. (Dash is now a movement ability, see 3.2.)
+- **Resolved (#41): the utility ability is Dash.** Dash (Shift) doubles as both the movement ability (3.2) and the utility slot — there is no separate utility ability. The earlier candidates (grenade, shield, grapple, ground slam) were not taken.
 
 ### 3.4 Base stats
 Every stat lives in the shared stat system so attachments can change any of them.
@@ -99,13 +99,14 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 
 ### 4.1 Gun
 - **Hitscan** (raycast) to start. Projectile weapons can come later behind the same `IWeapon` interface.
-- One gun with attachment slots. Multiple guns are **TBD**.
+- **Two guns: a Crossbow and a Cannon** (#50), each behind the `IWeapon` interface, each with its own attachment set.
+- **Ammo & reloading** (#22): guns have a magazine and must reload — **not** infinite ammo. `MagazineSize` and `ReloadTime` are therefore real stats (§3.4). Running out of ammo must never be able to *end* a run; the design always leaves the player a way to keep fighting.
 
 ### 4.2 Attachments
 - An attachment changes **weapon behavior** (spread, pierce, fire mode, …) and/or **stats** (health, speed, damage, …).
 - **Rarity:** Common, Uncommon, Rare.
 - Each attachment is a **ScriptableObject** asset, so designers can add one without writing code.
-- Stacking rules (do duplicates stack? slot limits?) are **TBD**.
+- **Duplicate attachments stack, with no stack or slot limit** (#44).
 
 | Rarity | Drop weight | Shop price | Power budget |
 |---|---|---|---|
@@ -125,7 +126,7 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 | Type | Description | Behavior |
 |---|---|---|
 | **Fodder: Robot Peasant** (with cap) | Basic, plentiful | Dual-range robot drone: melee attack up close, ranged attack (fires a `FodderProjectile`) at distance. **Shielded while moving** — takes 0.5× damage. See 5.1. |
-| **Elite / Lead** | Stronger, leads groups | TBD: buffs nearby fodder? ranged? |
+| **Elite / Lead: Mangler** | Stronger elite that leads groups (#37). Art drafted (`Mangler.aseprite`, `ManglerProjectile.aseprite`). | **Ranged:** fires a `ManglerProjectile`. That is its only attack for now; a close-range attack is planned later. |
 | **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's center. |
 
 - Enemies use `NavMeshAgent` (AI Navigation package) for pathing. Every room prefab has its NavMesh baked in.
@@ -220,13 +221,13 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 > Settle these as a team. Record the answer here, and add an ADR in `docs/decisions/` if it affects code structure.
 
 **Open**
-1. What is the utility ability?
+1. ~~What is the utility ability?~~ Resolved below.
 2. ~~How many rooms per stage? Is the game endless?~~ Resolved below.
 3. What unlocks an item permanently? (See 6.4.)
 4. What is the difficulty formula: how much do time and stages each count?
 5. ~~Can you slide without sprinting?~~ Resolved below.
-6. Do we have reloading and ammo, or infinite ammo?
-7. Do duplicate attachments stack? How many slots?
+6. ~~Do we have reloading and ammo, or infinite ammo?~~ Resolved below.
+7. ~~Do duplicate attachments stack? How many slots?~~ Resolved below.
 8. ~~Can you backtrack out of a dead end, or is it a trap?~~ Resolved below.
 
 **Resolved**
@@ -237,3 +238,8 @@ This follows the usual roguelike model: **your power resets, the item pool grows
 - ~~Can you slide without sprinting?~~ → Yes. There is no sprint; slide works from any movement (#7).
 - ~~Which extra movement abilities stay~~ → Dash (Shift), double jump and wall jump stay. Ground slam is disabled for now (#7).
 - ~~Continuous spawning vs. waves~~ → A set group of enemies per room, chosen on entry from difficulty (time + stages). Cleared when all are dead (6.3).
+- ~~Reloading and ammo, or infinite ammo~~ → Magazines + reloading, not infinite ammo. `MagazineSize` and `ReloadTime` are real stats. Running out of ammo must never end a run (4.1, #22).
+- ~~Do duplicate attachments stack? How many slots?~~ → They stack, with no stack or slot limit (4.2, #44).
+- ~~One gun or multiple?~~ → Two guns, a Crossbow and a Cannon, each behind `IWeapon` (4.1, #50).
+- ~~Elite enemy type~~ → The **Mangler** (#37): a ranged elite that fires a `ManglerProjectile`, with a close-range attack planned later (5).
+- ~~What is the utility ability?~~ → Dash doubles as the utility; there is no separate utility ability (3.3, #41).
