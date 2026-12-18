@@ -127,7 +127,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.12790698, y: 0.675}
+    pivot: {x: 0.12790698, y: 0.75}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -148,7 +148,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.12790698, y: 0.675}
+    pivot: {x: 0.12790698, y: 0.75}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -169,7 +169,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 92}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.12790698, y: 0.675}
+    pivot: {x: 0.12790698, y: 0.75}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -207,8 +207,8 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 5
-        y: -54
+        x: 0
+        y: -60
         width: 86
         height: 80
       spriteId: 4a3b35cce6d2d0d439339c46ca3cabb4
@@ -216,8 +216,8 @@ ScriptedImporter:
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
-        x: 5
-        y: -54
+        x: 0
+        y: -60
         width: 86
         height: 80
       spriteId: 7a5cf5e5989c60b44923ac99f78a113c
@@ -225,8 +225,8 @@ ScriptedImporter:
       frameIndex: 2
       additiveSortOrder: 0
       cellRect:
-        x: 5
-        y: -54
+        x: 0
+        y: -60
         width: 86
         height: 80
       spriteId: 8a8fbec9ff53e8649940f1d185a28798
@@ -239,4 +239,4 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   previousTextureSize: {x: 256, y: 256}
-  canvasSize: {x: 32, y: 32}
+  canvasSize: {x: 22, y: 20}
