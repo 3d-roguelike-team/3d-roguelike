@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.WeaponDefinition
   _displayName: Crossbow
   _prefab: {fileID: 0}
-  _damage: 15
+  _damage: 30
   _fireRate: 5
   _magazineSize: 20
   _reloadTime: 1.5

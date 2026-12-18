@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.WeaponDefinition
   _displayName: Cannon
   _prefab: {fileID: 0}
-  _damage: 50
+  _damage: 100
   _fireRate: 1
   _magazineSize: 1
   _reloadTime: 5
