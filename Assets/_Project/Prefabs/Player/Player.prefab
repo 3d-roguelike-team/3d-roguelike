@@ -31,7 +31,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7684044309824571355}
   m_Father: {fileID: 7609742300842390712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &7320234826924486153
@@ -263,3 +264,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c50e9c864984d64e981031a8522ae13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Roguelike.Player::Roguelike.Player.PlayerHealth
+--- !u!1001 &3174024156365646069
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8012418321153565948}
+    m_Modifications:
+    - target: {fileID: 3482917650218843921, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_Name
+      value: Weapons_CrossbowCannon
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+--- !u!4 &7684044309824571355 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5093381726640172846, guid: c86f01d99b4e44c68e4f01ff010e3ed2, type: 3}
+  m_PrefabInstance: {fileID: 3174024156365646069}
+  m_PrefabAsset: {fileID: 0}
