@@ -19,7 +19,7 @@ MonoBehaviour:
   - _definition: {fileID: 11400000, guid: 84dabe78a937e414489a03bbc248071b, type: 2}
     _weight: 1
     _minDifficulty: 0
-  _boss: {fileID: 0}
+  _boss: {fileID: 11400000, guid: d7803b6ee007665498130a180c07edfe, type: 2}
   _healthPerDifficulty: 0.25
   _damagePerDifficulty: 0.15
   _speedPerDifficulty: 0.05
