@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccf5f4a09001a554c958c213f1ec2f4f, type: 3}
+  m_Name: Enemy_Fodder
+  m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.Fodder.FodderDefinition
+  _displayName: Robot Peasant
+  _tier: 0
+  _prefab: {fileID: 0}
+  _maxHealth: 120
+  _damage: 10
+  _moveSpeed: 5.5
+  _aggroRange: 60
+  _meleeRange: 2
+  _meleeReach: 2.75
+  _meleeWindup: 0.4
+  _meleeCooldown: 1.2
+  _meleeDamageMultiplier: 1
+  _rangedRange: 25
+  _rangedWindup: 1
+  _rangedCooldown: 2.5
+  _rangedDamageMultiplier: 1
+  _projectilePrefab: {fileID: 2551003932488712126, guid: dd6022109dbfd0348baa2c5d5dc38856, type: 3}
+  _projectileSpeed: 18
+  _projectileLifetime: 3
+  _projectileRadius: 0.2
+  _movingDamageTakenMultiplier: 0.5
