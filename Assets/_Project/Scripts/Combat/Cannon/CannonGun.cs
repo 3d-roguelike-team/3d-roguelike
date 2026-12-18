@@ -128,6 +128,9 @@ namespace Roguelike.Combat
             ? Mathf.InverseLerp(_reloadStartTime, _reloadCompleteTime, Time.time)
             : 1f;
 
+        /// <summary>The cooldown is the cannon's reload, so this is <see cref="CooldownProgress"/> (IWeapon).</summary>
+        public float ReloadProgress => CooldownProgress;
+
         /// <summary>Cross eyes ring's chance. The item inventory keeps this in step with the crossbow's.</summary>
         public float CrossEyesChance { get; set; }
 

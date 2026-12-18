@@ -39,6 +39,7 @@ namespace Roguelike.Tests.EditMode
             public int CurrentAmmo { get; private set; }
             public int MaxAmmo { get; }
             public bool IsReloading { get; private set; }
+            public float ReloadProgress => IsReloading ? 0f : 1f;
 
             public StubWeapon(int maxAmmo)
             {

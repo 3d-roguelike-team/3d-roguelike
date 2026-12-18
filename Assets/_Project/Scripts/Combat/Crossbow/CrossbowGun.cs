@@ -42,6 +42,7 @@ namespace Roguelike.Combat
         private int _currentAmmo;
         private bool _isReloading;
         private float _nextFireTime;
+        private float _reloadStartTime;
         private float _reloadCompleteTime;
         private bool _isInitialized;
 
@@ -52,6 +53,11 @@ namespace Roguelike.Combat
         public int CurrentAmmo => _currentAmmo;
         public int MaxAmmo => Mathf.Max(1, Mathf.RoundToInt(_stats.Get(StatType.MagazineSize)));
         public bool IsReloading => _isReloading;
+
+        /// <summary>0 when a reload starts, 1 when done or not reloading. For HUD bars (IWeapon).</summary>
+        public float ReloadProgress => _isReloading
+            ? Mathf.InverseLerp(_reloadStartTime, _reloadCompleteTime, Time.time)
+            : 1f;
 
         // Raised after every shot, hit or miss.
         public event Action Fired;
@@ -133,6 +139,7 @@ namespace Roguelike.Combat
             }
 
             _isReloading = true;
+            _reloadStartTime = Time.time;
             _reloadCompleteTime = Time.time + Mathf.Max(0.05f, _stats.Get(StatType.ReloadTime));
             ReloadStarted?.Invoke();
         }
