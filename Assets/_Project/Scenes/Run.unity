@@ -507,6 +507,65 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca4bb2ccc9a79a844adf9e3f15c8626e, type: 3}
+--- !u!1 &1418203911
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1418203912}
+  - component: {fileID: 1418203913}
+  m_Layer: 0
+  m_Name: ItemDropOnKill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1418203912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418203911}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1418203913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418203911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73fcf9eaf8ec416e83600fd278773f03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.Attachments.ItemDropOnKill
+  _dropChance: 0.25
+  _itemPool:
+  - {fileID: 11400000, guid: f44d6536516c34a6e85bce87a86b67a8, type: 2}
+  - {fileID: 11400000, guid: aa5600fc410d444c19da48ab497659eb, type: 2}
+  - {fileID: 11400000, guid: e06f0a514c03d4f828433521a13b57ea, type: 2}
+  - {fileID: 11400000, guid: f3649ac1a6096437e86f3c2b0c141d9a, type: 2}
+  - {fileID: 11400000, guid: 60df20028b6ae4883b01db0e899a4f38, type: 2}
+  - {fileID: 11400000, guid: 31dd1ec0696fc4bde9ab2515faae0316, type: 2}
+  - {fileID: 11400000, guid: 742181bf88e134328b3fee69e8141e61, type: 2}
+  - {fileID: 11400000, guid: c4a8794e4f6fc4dfca7631840ad04c88, type: 2}
+  - {fileID: 11400000, guid: 71ea846cf4ea04668901ecd9789d6344, type: 2}
+  - {fileID: 11400000, guid: 6e53f2e9c47b24a4e9fe75c1c48c604c, type: 2}
+  - {fileID: 11400000, guid: 1ac26d0236f1647a6a6d6159f52a75f1, type: 2}
+  - {fileID: 11400000, guid: 4411a3d248f1f47c69ad7559389133ea, type: 2}
+  _pickupRadius: 1.6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -516,3 +575,4 @@ SceneRoots:
   - {fileID: 1829284436}
   - {fileID: 682231700}
   - {fileID: 1825041912}
+  - {fileID: 1418203912}
