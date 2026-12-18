@@ -211,6 +211,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8031511739328319341, guid: 6b31e5249e23b5f4bbd1de9dddf00d48, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1829284437}
+    - target: {fileID: 8031511739328319341, guid: 6b31e5249e23b5f4bbd1de9dddf00d48, type: 3}
+      propertyPath: m_RenderMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8031511739328319341, guid: 6b31e5249e23b5f4bbd1de9dddf00d48, type: 3}
+      propertyPath: m_PlaneDistance
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -450,6 +462,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca4bb2ccc9a79a844adf9e3f15c8626e, type: 3}
+--- !u!20 &1829284437 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7320234826924486153, guid: ca4bb2ccc9a79a844adf9e3f15c8626e, type: 3}
+  m_PrefabInstance: {fileID: 1829284436}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
