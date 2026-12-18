@@ -6,8 +6,7 @@ using UnityEngine;
 namespace Roguelike.Combat
 {
     /// <summary>
-    /// Temporary hitscan crossbow. It works like Miraike's HitscanGun (and reuses its WeaponDefinition
-    /// asset for base stats), but it is a separate class so we never edit Miraike's code.
+    /// Hitscan crossbow, the player's main weapon. Base stats come from a WeaponDefinition asset (Weapon_Crossbow).
     ///
     /// The extra things it does for items:
     ///   - Arrows can pierce through several enemies (High caliber arrows).
