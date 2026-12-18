@@ -6,7 +6,7 @@ Crossbow, cannon (left-arm ability), 12 items and placeholder effect visuals. Al
 
 ## Setup
 
-- Open `Player.prefab`, drag `Prefabs/Weapons/Weapons_CrossbowCannon.prefab` under **Main Camera**, untick **Weapon_BaseRifle**.
+- `Player.prefab` has `Prefabs/Weapons/Weapons_CrossbowCannon.prefab` under **Main Camera**. The old base rifle (`HitscanGun`) was removed; the crossbow replaces it.
 - Optional: drag `Prefabs/Effects/EffectVisuals.prefab` into the Run scene. Items work without it, you just won't see the effects.
 - Test items: add them to **Weapon_Crossbow > Attachment Inventory > Starting Items** (same item twice = 2 copies).
 

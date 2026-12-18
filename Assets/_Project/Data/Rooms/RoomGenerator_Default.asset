@@ -26,7 +26,7 @@ MonoBehaviour:
   _doors:
   - {fileID: 7331511826231909921, guid: 8e39f07d72a27814a986507bf569e45e, type: 3}
   - {fileID: 1236059546255654414, guid: fc781b764ac50cd40ab98f02b848e336, type: 3}
-  _clearFightsWithoutEnemies: 1
+  _clearFightsWithoutEnemies: 0
   _placeholderClearDelay: 0
   _maxSpawnsPerRoom: 16
   _spawnSpacing: 7

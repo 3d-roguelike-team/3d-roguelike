@@ -42,6 +42,17 @@ namespace Roguelike.Combat
         // Layers that can be detected by the weapon's raycast.
         [SerializeField] private LayerMask _hitMask;
 
+        [Header("Audio")]
+        // Played every shot by WeaponFireAudio. Shots fired close together overlap instead of cutting each other off.
+        [SerializeField] private AudioClip _fireSound;
+
+        [Range(0f, 1f)]
+        [SerializeField] private float _fireVolume = 1f;
+
+        // Each shot's pitch is randomly moved up or down by up to this much (0.05 = ±5%), so rapid fire sounds less robotic.
+        [Range(0f, 0.5f)]
+        [SerializeField] private float _firePitchVariation = 0.05f;
+
         public string DisplayName => _displayName;
         public GameObject Prefab => _prefab;
         public float Damage => _damage;
@@ -53,5 +64,8 @@ namespace Roguelike.Combat
         public float WeakpointMultiplier => _weakpointMultiplier;
         public float MaxRange => _maxRange;
         public LayerMask HitMask => _hitMask;
+        public AudioClip FireSound => _fireSound;
+        public float FireVolume => _fireVolume;
+        public float FirePitchVariation => _firePitchVariation;
     }
 }
