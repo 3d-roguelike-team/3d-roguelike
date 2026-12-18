@@ -126,7 +126,7 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 |---|---|---|
 | **Fodder: Robot Peasant** (with cap) | Basic, plentiful | Dual-range robot drone: melee attack up close, ranged attack (fires a `FodderProjectile`) at distance. **Shielded while moving** — takes 0.5× damage. See 5.1. |
 | **Elite / Lead** | Stronger, leads groups | TBD: buffs nearby fodder? ranged? |
-| **Boss** | End-of-stage encounter in every boss room (room 5 of each stage) | TBD. Spawns near the arena's center. |
+| **Boss: Mangler** | End-of-stage encounter in every boss room (room 5 of each stage). Spawns near the arena's center. Art: `Mangler.aseprite`, `ManglerProjectile.aseprite`. | Ranged. Circles the player, stops to fire fans of orbs, gets a ring attack below half health. **Shielded while moving**, like the Fodder. See 5.2. |
 
 - Enemies use `NavMeshAgent` (AI Navigation package) for pathing. Every room prefab has its NavMesh baked in.
 - Enemy health, speed and damage are multiplied by the current **difficulty** value (see 6.2).
@@ -142,6 +142,17 @@ The Fodder is a robot drone with two attacks and a movement defense state:
 - **Shielded while moving:** whenever the drone is in its move state (pathing toward or repositioning relative to the player) it is partially shielded and takes **0.5× incoming damage**. While stopped to attack (melee or ranged) it is unshielded and takes full damage. This rewards the player for catching it mid-attack.
 - Both attacks and the move/shielded state have art/animations already drafted (`Fodder.aseprite`, `FodderProjectile.aseprite`).
 - The shield multiplier and both ranges/cooldowns/damage values are **tuning**, so they live in the `EnemyDefinition` asset, not hardcoded.
+
+### 5.2 Mangler boss behavior
+
+The Mangler is the boss of every boss room. It fights at range and has no melee attack (there's no melee art).
+
+- **Movement:** it keeps a middle distance from the player (about 15–30 m) and keeps circling to new spots around them, so it's never glued to the player and never runs away.
+- **Volley:** when its attack is ready and it can see the player, it stops and fires an aimed fan of **3 orbs** (`ManglerProjectile`). Orbs are slower and bigger than Fodder shots: they're meant to be dodged with dash, slide and jumps.
+- **Phase 2 (at or below 50% health, permanent):** volleys become **5 orbs**, cooldowns get shorter, and it moves faster. Some attacks become a **ring** of orbs fired in every direction, low to the ground, which the player jumps over or blocks with the arena's centre cylinder. If the player hides out of sight in phase 2, it always fires a ring.
+- **Shielded while moving:** it takes **0.5× damage** while moving and full damage while winding up an attack, the same rule as the Fodder (5.1).
+- Every number above (distances, orb counts, spread, cooldowns, phase threshold, ring chance, shield) is **tuning** in the `Enemy_Mangler` asset.
+- **Later, maybe:** a HUD boss health bar (needs a Core event for UI), a melee attack once there's art.
 
 ---
 

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb73fc32c98f544a908fee72ea188a6, type: 3}
+  m_Name: Enemy_Mangler
+  m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.Mangler.ManglerDefinition
+  _displayName: Mangler
+  _tier: 2
+  _prefab: {fileID: 1331079557153893939, guid: de74bfafc3d89cf429a5f9f74f6b4bc0, type: 3}
+  _maxHealth: 1500
+  _damage: 15
+  _moveSpeed: 6
+  _aggroRange: 120
+  _preferredMinDistance: 15
+  _preferredMaxDistance: 30
+  _repositionAngle: 60
+  _repositionInterval: 3
+  _firstAttackDelay: 1.5
+  _attackCooldown: 2.5
+  _orbPrefab: {fileID: 2551003932488712126, guid: ef84684c455471043b730b930f06c7b3, type: 3}
+  _orbSpeed: 12
+  _orbLifetime: 8
+  _orbRadius: 0.5
+  _volleyRange: 45
+  _volleyWindup: 0.6
+  _volleyOrbs: 3
+  _volleySpread: 30
+  _volleyDamageMultiplier: 1
+  _phaseTwoHealthFraction: 0.5
+  _phaseTwoVolleyOrbs: 5
+  _phaseTwoCooldownMultiplier: 0.7
+  _phaseTwoSpeedMultiplier: 1.3
+  _ringChance: 0.35
+  _ringWindup: 1
+  _ringOrbs: 16
+  _ringHeight: 0.8
+  _ringDamageMultiplier: 0.75
+  _movingDamageTakenMultiplier: 0.5
