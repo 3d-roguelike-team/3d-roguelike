@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 4130349021072081678}
   - component: {fileID: 8576299219807230783}
   - component: {fileID: 5298243834159168554}
+  - component: {fileID: 4408504390364206822}
   m_Layer: 7
   m_Name: Enemy_Fodder
   m_TagString: Untagged
@@ -192,6 +193,20 @@ MonoBehaviour:
     m_Bits: 1
   _muzzle: {fileID: 1323051109240520800}
   _startAsleep: 0
+--- !u!114 &4408504390364206822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331079557153893939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd515ce2e714c3fbdec0b95df661c95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.EnemyDamageNumbers
+  _definition: {fileID: 11400000, guid: 20d3c7b33e91b49708812a6b4ff22af6, type: 2}
+  _headCollider: {fileID: 0}
 --- !u!1 &1843626394916306400
 GameObject:
   m_ObjectHideFlags: 0

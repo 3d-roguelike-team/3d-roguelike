@@ -494,7 +494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73fcf9eaf8ec416e83600fd278773f03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.Attachments.ItemDropOnKill
-  _dropChance: 0.25
+  _dropChance: 0.5
   _itemPool:
   - {fileID: 11400000, guid: f44d6536516c34a6e85bce87a86b67a8, type: 2}
   - {fileID: 11400000, guid: aa5600fc410d444c19da48ab497659eb, type: 2}
