@@ -24,7 +24,7 @@ MonoBehaviour:
   _maxRange: 100
   _hitMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 129
   _fireSound: {fileID: 8300000, guid: 76c41f3c2f5eb8e459e09f8c1fd6e69e, type: 3}
   _fireVolume: 1
   _firePitchVariation: 0.05
