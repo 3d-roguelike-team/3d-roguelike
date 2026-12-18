@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f13dd7cfc6f9e08448c12ece5f217fc9, type: 3}
+  m_Name: EnemySpawnTable_Default
+  m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.Spawning.EnemySpawnTable
+  _minEnemies: 3
+  _maxEnemies: 6
+  _extraEnemiesPerDifficulty: 1
+  _entries:
+  - _definition: {fileID: 11400000, guid: 84dabe78a937e414489a03bbc248071b, type: 2}
+    _weight: 1
+    _minDifficulty: 0
+  _boss: {fileID: 0}
+  _healthPerDifficulty: 0.25
+  _damagePerDifficulty: 0.15
+  _speedPerDifficulty: 0.05
