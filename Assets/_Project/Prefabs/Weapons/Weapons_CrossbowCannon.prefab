@@ -77,6 +77,7 @@ GameObject:
   - component: {fileID: 7190388636576696543}
   - component: {fileID: 5777050398015658697}
   - component: {fileID: 4576774237608197876}
+  - component: {fileID: 9083985484234665618}
   m_Layer: 0
   m_Name: Weapon_Cannon
   m_TagString: Untagged
@@ -142,6 +143,20 @@ MonoBehaviour:
   _fireActionOverride: {fileID: 0}
   _keyboardBinding: <Keyboard>/q
   _gamepadBinding: <Gamepad>/leftShoulder
+--- !u!114 &9083985484234665618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4544664893119317881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df30c7ce79b2a6145b427ae7b7178f29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.WeaponFireAudio
+  _sources: 4
+  _output: {fileID: 0}
 --- !u!1 &8758230691779464411
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,6 +169,7 @@ GameObject:
   - component: {fileID: 8205983844420624039}
   - component: {fileID: 7950418213170621103}
   - component: {fileID: 2224324268368722553}
+  - component: {fileID: 8305231409254057724}
   m_Layer: 0
   m_Name: Weapon_Crossbow
   m_TagString: Untagged
@@ -224,6 +240,20 @@ MonoBehaviour:
   _fireAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _reloadAction: {fileID: 0}
   _automatic: 1
+--- !u!114 &8305231409254057724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8758230691779464411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df30c7ce79b2a6145b427ae7b7178f29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Combat::Roguelike.Combat.WeaponFireAudio
+  _sources: 4
+  _output: {fileID: 0}
 --- !u!1001 &170185624975394012
 PrefabInstance:
   m_ObjectHideFlags: 0
