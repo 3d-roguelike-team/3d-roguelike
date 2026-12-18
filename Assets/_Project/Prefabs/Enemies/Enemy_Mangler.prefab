@@ -89,6 +89,7 @@ GameObject:
   - component: {fileID: 8576299219807230783}
   - component: {fileID: 7322800348709093883}
   - component: {fileID: 467863586917635396}
+  - component: {fileID: 7378969772883254377}
   m_Layer: 7
   m_Name: Enemy_Mangler
   m_TagString: Untagged
@@ -207,6 +208,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.Mangler.ManglerSpriteAnimator
   _mangler: {fileID: 7322800348709093883}
   _animator: {fileID: 3321647420780236637}
+--- !u!114 &7378969772883254377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331079557153893939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cd515ce2e714c3fbdec0b95df661c95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Roguelike.Enemies::Roguelike.Enemies.EnemyDamageNumbers
+  _definition: {fileID: 11400000, guid: 20d3c7b33e91b49708812a6b4ff22af6, type: 2}
+  _headCollider: {fileID: 0}
 --- !u!1 &1843626394916306400
 GameObject:
   m_ObjectHideFlags: 0
