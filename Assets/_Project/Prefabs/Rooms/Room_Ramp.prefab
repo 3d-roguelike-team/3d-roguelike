@@ -156,8 +156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0cc08bfa2e639f49a343ac5d537a352, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Roguelike.Level::Roguelike.Level.DoorwaySocket
-  _width: 3
-  _height: 4
+  _width: 4
+  _height: 5
   _exitOnly: 1
 --- !u!1 &1250913376276140203
 GameObject:
@@ -468,8 +468,8 @@ Transform:
   m_GameObject: {fileID: 1646287218332579135}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.75, y: -6.5, z: 47.5}
-  m_LocalScale: {x: 10.5, y: 37, z: 1}
+  m_LocalPosition: {x: 7, y: -6.5, z: 47.5}
+  m_LocalScale: {x: 10, y: 37, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -581,7 +581,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -13, z: -47.5}
-  m_LocalScale: {x: 3, y: 24, z: 1}
+  m_LocalScale: {x: 4, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -692,8 +692,8 @@ Transform:
   m_GameObject: {fileID: 3638317896203486795}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.75, y: -6.5, z: -47.5}
-  m_LocalScale: {x: 10.5, y: 37, z: 1}
+  m_LocalPosition: {x: -7, y: -6.5, z: -47.5}
+  m_LocalScale: {x: 10, y: 37, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -916,8 +916,8 @@ Transform:
   m_GameObject: {fileID: 4193184813085633909}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.75, y: -6.5, z: 47.5}
-  m_LocalScale: {x: 10.5, y: 37, z: 1}
+  m_LocalPosition: {x: -7, y: -6.5, z: 47.5}
+  m_LocalScale: {x: 10, y: 37, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -1268,8 +1268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0cc08bfa2e639f49a343ac5d537a352, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Roguelike.Level::Roguelike.Level.DoorwaySocket
-  _width: 3
-  _height: 4
+  _width: 4
+  _height: 5
   _exitOnly: 0
 --- !u!1 &6637033568350325461
 GameObject:
@@ -1299,8 +1299,8 @@ Transform:
   m_GameObject: {fileID: 6637033568350325461}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.75, y: -6.5, z: -47.5}
-  m_LocalScale: {x: 10.5, y: 37, z: 1}
+  m_LocalPosition: {x: 7, y: -6.5, z: -47.5}
+  m_LocalScale: {x: 10, y: 37, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -1411,8 +1411,8 @@ Transform:
   m_GameObject: {fileID: 8026717656327560499}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 8, z: -47.5}
-  m_LocalScale: {x: 3, y: 8, z: 1}
+  m_LocalPosition: {x: 0, y: 8.5, z: -47.5}
+  m_LocalScale: {x: 4, y: 7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
@@ -1523,8 +1523,8 @@ Transform:
   m_GameObject: {fileID: 8856309680344972347}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4, z: 47.5}
-  m_LocalScale: {x: 3, y: 32, z: 1}
+  m_LocalPosition: {x: 0, y: -3.5, z: 47.5}
+  m_LocalScale: {x: 4, y: 31, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 453058997630211345}
