@@ -118,6 +118,37 @@ Example: Base = 100, Flat = 50, Percent Add = 2.5, Percent Mult = 1
 - Currency is spent in the Shop Room (6.5).
 - Item drops from rooms: TBD.
 
+### 4.4 Items (built)
+Items stack with no cap, so every extra copy makes an item stronger. Each item is set to work with the Crossbow, the Cannon or Both. All numbers are tunable on the item's effect asset.
+
+**Crits:** the crossbow has a 5% base crit chance and the cannon has 0%. All crits use one multiplier: 2x, +0.25x per Metal Limbs. If a hit crits normally *and* through Cross Eyes Ring, that's a **double crit** (multiplier applied twice).
+
+#### Crossbow items
+| Item | What it does | Per copy |
+|---|---|---|
+| **Golden String** | Fire faster | +10% fire rate |
+| **Rabbit's Foot** | More crits (crossbow only) | +5% crit chance, max 100% |
+| **Metal Limbs** | Crits hit harder, on everything | +0.25x crit multiplier |
+| **Cross Eyes Ring** | Any damage can crit, from any source | +3.33% chance, max 100% |
+| **High Caliber Arrows** | Arrows pierce enemies (not walls). Each pierced enemy counts as its own hit for other items | +1 enemy pierced |
+| **Lightning Bolt** | Hits can call lightning that chains between nearby enemies (8 units per jump) | +10% chance. 7.5 damage, +5 per extra copy. +1 jump every 2 copies |
+
+#### Sin items (both weapons)
+| Item | What it does | Per copy |
+|---|---|---|
+| **Poison Tipped (Envy)** | Poisons enemies down to 1 health (never kills). **Cannon:** spreads the poison to everyone near the blast | Starts at 2% max health/s for 4 s. +1%/s and +1 s per extra copy |
+| **Holy Cross (Wrath)** | Curses enemies so they explode on death. Explosions chain into other cursed enemies. **Cannon:** cursed enemies explode right away | Radius 2, +1 up to 5, then +0.5 up to 8. Damage 20, +10 per extra copy |
+
+#### Cannon items
+The cannon fires a slow ball (1 shot, 5 s reload) that explodes for 50 damage. The blast knocks out every bolt stuck in the enemies it hits.
+
+| Item | What it does | Per copy |
+|---|---|---|
+| **Barbed Tips** | Knocked-out bolts deal damage based on your arrow damage | 1/3 of an arrow per bolt, +1/4 per extra copy |
+| **Exploding Balls** | Bigger, stronger blasts | +1.5 radius (+1 per extra copy), x1.1 blast damage |
+| **Hot Balls** | Sets enemies on fire and leaves burning patches on the floor for 5 s | Burn 7.5/s, +3.5. Patch 15/s, +7 |
+| **Ricochet Balls** | The ball can bounce and explode again, triggering everything each time | 30% chance, +10% per extra copy. Max 12 bounces |
+
 ---
 
 ## 5. Enemies
